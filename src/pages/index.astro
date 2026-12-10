@@ -1,0 +1,30 @@
+---
+/**
+ * Placeholder homepage while pages are ported from the old site one at a
+ * time. Shows the shared pieces (layout, header, footer, theme switch,
+ * badge, buttons, closing card) so they can be checked in both themes.
+ * Replaced in the "Home" PR.
+ */
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Badge from "@/components/Badge.astro";
+import Button from "@/components/Button.astro";
+import CtaSection from "@/components/CtaSection.astro";
+import { url } from "@/lib/url";
+---
+
+<BaseLayout active="home">
+  <section class="relative isolate overflow-hidden pt-[calc(var(--fg-header-h)+120px)] pb-[90px] max-md:pt-[calc(var(--fg-header-h)+80px)] max-md:pb-[60px]">
+    <div class="container-site grid justify-items-center gap-[26px] text-center">
+      <Badge>Rebuild in progress</Badge>
+      <h1 class="max-w-[15ch]">Step out of the background, into the <span class="text-gradient-accent">foreground</span>.</h1>
+      <p class="max-w-[620px] text-lead leading-[1.7]">
+        The new Foreground site, built with Astro and Tailwind. Pages move over here one at a time.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <Button book>Book a free call</Button>
+        <Button variant="secondary" href={url("services/")}>See services</Button>
+      </div>
+    </div>
+  </section>
+  <CtaSection />
+</BaseLayout>

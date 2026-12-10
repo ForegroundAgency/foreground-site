@@ -1,0 +1,38 @@
+---
+/**
+ * <Button href="…">Label</Button>
+ * <Button book>Book a free call</Button>   opens the Cal.com popup
+ *
+ * variant: "primary" (pink gradient) | "secondary" (quiet surface)
+ */
+import type { HTMLAttributes } from "astro/types";
+import { SITE } from "@/config";
+
+interface Props extends HTMLAttributes<"a"> {
+  variant?: "primary" | "secondary";
+  size?: "md" | "lg";
+  block?: boolean;
+  /** Open the booking popup (Cal.com) instead of following href */
+  book?: boolean;
+}
+
+const { variant = "primary", size = "md", block = false, book = false, href, class: className, ...rest } = Astro.props;
+
+const base =
+  "inline-flex items-center justify-center gap-2 rounded-btn font-medium tracking-[-0.02em] whitespace-nowrap leading-[1.4] transition-[background-position,box-shadow,transform,background-color] duration-300 hover:-translate-y-px";
+const variants = {
+  primary:
+    "bg-gradient-accent bg-size-[180%_100%] bg-left font-semibold text-on-accent shadow-[inset_0_1px_0_rgba(255,255,255,.35)] hover:bg-right hover:shadow-[inset_0_1px_0_rgba(255,255,255,.35),0_6px_24px_-6px_rgba(255,0,255,.55)]",
+  secondary: "bg-surface-2 text-ink hover:bg-line",
+};
+const sizes = { md: "px-6 py-[15px] text-base", lg: "px-8 py-[18px] text-[17px]" };
+
+const bookingAttrs = book ? { target: "_blank", rel: "noopener", "data-book": "" } : {};
+---
+
+<a
+  href={book ? (href ?? SITE.bookingUrl) : href}
+  class:list={[base, variants[variant], sizes[size], block && "w-full", className]}
+  {...bookingAttrs}
+  {...rest}><slot /></a
+>

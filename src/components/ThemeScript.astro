@@ -1,0 +1,31 @@
+---
+/**
+ * Applies the visitor's light/dark choice before the page paints, so it never
+ * flashes the wrong theme. Must stay inline (is:inline) in <head>.
+ *
+ * Saved choice ("light" | "dark" | "system") lives in localStorage under
+ * "fg-theme" (same key as the old site). With nothing saved, the page's own
+ * default from <html data-theme> is used.
+ */
+---
+
+<script is:inline>
+  (function () {
+    var html = document.documentElement;
+    var fallback = html.dataset.theme || "light";
+    var pref = null;
+    try {
+      pref = localStorage.getItem("fg-theme");
+    } catch (e) {}
+    html.dataset.themeDefault = fallback;
+    if (!pref) {
+      html.dataset.themePref = fallback;
+      return;
+    }
+    var dark =
+      pref === "dark" ||
+      (pref === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    html.dataset.theme = dark ? "dark" : "light";
+    html.dataset.themePref = pref;
+  })();
+</script>

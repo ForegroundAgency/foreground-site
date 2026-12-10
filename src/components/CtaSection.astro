@@ -1,0 +1,34 @@
+---
+/**
+ * Closing "book a call" card used at the bottom of pages.
+ *   <CtaSection />                                    defaults
+ *   <CtaSection heading="Not sure where to start?" text="…" button="Book a free call" />
+ */
+import Badge from "@/components/Badge.astro";
+import Button from "@/components/Button.astro";
+
+interface Props {
+  heading?: string;
+  text?: string;
+  button?: string;
+  badge?: string;
+}
+const {
+  heading = "Let's get you in the foreground",
+  text = "Book a free 20-minute call. We'll look at your site, your Google profile and your Instagram, and tell you what to fix first.",
+  button = "Book a free call",
+  badge = "Now booking new clients",
+} = Astro.props;
+---
+
+<section class="py-section" aria-labelledby="cta-heading">
+  <div class="container-site">
+    <div class="surface theme-dark relative isolate grid justify-items-center gap-6 overflow-hidden bg-[#0f0f0f] px-10 py-[100px] text-center max-md:px-6 max-md:py-[70px]">
+      <div class="absolute inset-0 -z-10" style="background: var(--fg-glow)"></div>
+      <Badge>{badge}</Badge>
+      <h2 id="cta-heading" class="text-ink">{heading}</h2>
+      <p class="max-w-[520px] text-lead leading-[1.7]">{text}</p>
+      <Button book>{button}</Button>
+    </div>
+  </div>
+</section>
