@@ -1,0 +1,19 @@
+name: Check pull request
+
+# Runs on every PR: type-checks and builds the site so a broken page
+# can't be merged. Make "build" a required check in branch protection.
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build

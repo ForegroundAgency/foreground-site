@@ -1,0 +1,52 @@
+/**
+ * Site-wide settings. Change something here once and every page updates.
+ */
+export const SITE = {
+  name: "Foreground",
+  tagline: "From overlooked to the foreground of local search.",
+  email: "hello@foregroundagency.com",
+  /** Cal.com event the "Book a free call" buttons open */
+  bookingUrl: "https://cal.com/foregroundagency/30min",
+  /** Default description for link previews and search results */
+  description:
+    "We help med spas get found, look the part and get booked: websites, Google ranking, reviews and booking.",
+  /** Share image for link previews (in /public) */
+  ogImage: "brand/og-image.png",
+} as const;
+
+export type NavLink = { id: string; label: string; href: string };
+
+export const NAV_LINKS: NavLink[] = [
+  { id: "home", label: "Home", href: "" },
+  { id: "services", label: "Services", href: "services/" },
+  { id: "about", label: "About Us", href: "about-us/" },
+  { id: "case-studies", label: "Case Studies", href: "case-studies/" },
+];
+
+export const HEADER_CTA = { label: "Contact us", href: "contact/" };
+
+export const FOOTER_COLUMNS: { title: string; links: Omit<NavLink, "id">[] }[] = [
+  {
+    title: "Company",
+    links: [
+      { label: "Services", href: "services/" },
+      { label: "Case Studies", href: "case-studies/" },
+      { label: "About Us", href: "about-us/" },
+    ],
+  },
+  {
+    title: "Legal",
+    links: [
+      { label: "Privacy Policy", href: "legal/privacy-policy/" },
+      { label: "Cookie Policy", href: "legal/cookie-policy/" },
+      { label: "Terms of Service", href: "legal/terms-of-service/" },
+    ],
+  },
+];
+
+// TODO: swap in the real profile URLs
+export const SOCIALS = [
+  { label: "Instagram", href: "https://instagram.com", icon: "instagram" },
+  { label: "LinkedIn", href: "https://linkedin.com", icon: "linkedin" },
+  { label: "X", href: "https://x.com", icon: "x" },
+] as const;
