@@ -1,200 +1,32 @@
 /* ==========================================================================
-   Global styles: Tailwind plus the Foreground design tokens.
+   Tailwind, for new work.
 
-   How the theme works
-   - Raw values live in --fg-* variables. They flip between dark and light
-     with <html data-theme="dark|light"> (set before paint by ThemeScript).
-   - @theme inline maps them to Tailwind names, so you write
-     bg-surface, text-muted, border-line, rounded-card, font-display…
-     and they follow the theme automatically. No dark: prefixes needed for
-     anything that uses a token.
-   - Use the dark: variant only for one-off tweaks; it targets data-theme.
+   The site's look comes from the original stylesheets in public/assets/css
+   (tokens, base, components, home, home-light, services, case-studies…),
+   linked by BaseLayout exactly as on the old site. Those rules are unlayered,
+   so they always win over Tailwind. Tailwind's reset (preflight) is left out
+   on purpose so it can't change how the ported pages look.
+
+   Tailwind classes use a tw: prefix (tw:flex, tw:gap-4, tw:bg-surface…) so
+   they can never collide with the site's own class names (.container,
+   .ring, .surface…). Brand tokens have short names: tw:bg-surface,
+   tw:text-ink, tw:text-muted, tw:border-line, tw:text-accent-ink. They
+   follow light/dark automatically; for one-offs use tw:dark: / tw:light:.
    ========================================================================== */
-@import "tailwindcss";
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme) prefix(tw);
+@import "tailwindcss/utilities.css" layer(utilities);
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 @custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
 
-/* ---------- Tokens: dark (default) ---------- */
-:root,
-[data-theme="dark"],
-.theme-dark {
-  color-scheme: dark;
-  --fg-bg: #000000;
-  --fg-surface: #0f0f0f;
-  --fg-surface-2: #1f1f1f;
-  --fg-line: rgba(255, 255, 255, 0.08);
-  --fg-ink: #ffffff;
-  --fg-muted: #969696;
-  --fg-dim: #545454;
-  --fg-accent-ink: #ff00ff; /* magenta used for text */
-  --fg-star: #ffcc4a;
-  --fg-live: #34c759;
-  --fg-grid: rgba(255, 255, 255, 0.13);
-  --fg-shadow-inset: inset 0 1px 20px 0 rgba(255, 255, 255, 0.07);
-}
-
-/* ---------- Tokens: light ---------- */
-[data-theme="light"] {
-  color-scheme: light;
-  --fg-bg: #f5f5f7;
-  --fg-surface: #ffffff;
-  --fg-surface-2: #ebebef;
-  --fg-line: rgba(10, 10, 20, 0.1);
-  --fg-ink: #0b0b10;
-  --fg-muted: #5c5c66; /* 6.1:1 on bg */
-  --fg-dim: #6e6e78; /* 4.6:1 on bg */
-  --fg-accent-ink: #b800b8; /* 5.2:1 on bg */
-  --fg-star: #b87d00;
-  --fg-live: #1a7f37;
-  --fg-grid: rgba(10, 10, 20, 0.06);
-  --fg-shadow-inset: 0 1px 2px 0 rgba(10, 10, 20, 0.05), inset 0 0 0 1px rgba(10, 10, 20, 0.07);
-}
-
-/* ---------- Tokens that don't change with the theme ---------- */
-:root {
-  --fg-accent: #ff00ff;
-  --fg-accent-soft: #ee82ee;
-  --fg-accent-rgb: 255, 0, 255;
-  --fg-on-accent: #0a0a0a; /* text on pink: white fails contrast */
-  --fg-gradient: linear-gradient(100deg, #ee82ee 0%, #f84ff8 45%, #ff00ff 100%);
-  --fg-glow: radial-gradient(120% 80% at 50% 0%, rgba(255, 0, 255, 0.22) 0%, rgba(255, 0, 255, 0) 70%);
-
-  /* Type scale (steps down at the breakpoints below) */
-  --fg-h1: 66px;
-  --fg-h2: 56px;
-  --fg-h3: 36px;
-  --fg-h4: 22px;
-  --fg-lead: 19px;
-  --fg-section-y: 100px;
-  --fg-gutter: 40px;
-  --fg-header-h: 83px;
-}
-@media (max-width: 1199px) {
-  :root {
-    --fg-h1: 56px;
-    --fg-h2: 46px;
-    --fg-h3: 32px;
-    --fg-section-y: 80px;
-  }
-}
-@media (max-width: 809px) {
-  :root {
-    --fg-h1: clamp(32px, 9.4vw, 42px);
-    --fg-h2: 32px;
-    --fg-h3: 28px;
-    --fg-h4: 20px;
-    --fg-lead: 17px;
-    --fg-section-y: 64px;
-    --fg-gutter: 20px;
-    --fg-header-h: 57px;
-  }
-}
-
-/* ---------- Tailwind names for the tokens ---------- */
+/* Names for the tokens defined in public/assets/css/tokens.css + home-light.css */
 @theme inline {
-  --color-bg: var(--fg-bg);
-  --color-surface: var(--fg-surface);
-  --color-surface-2: var(--fg-surface-2);
-  --color-line: var(--fg-line);
-  --color-ink: var(--fg-ink);
-  --color-muted: var(--fg-muted);
-  --color-dim: var(--fg-dim);
-  --color-accent: var(--fg-accent);
-  --color-accent-soft: var(--fg-accent-soft);
-  --color-accent-ink: var(--fg-accent-ink);
-  --color-on-accent: var(--fg-on-accent);
-  --color-star: var(--fg-star);
-  --color-live: var(--fg-live);
-
-  --shadow-inset: var(--fg-shadow-inset);
-
-  --text-h1: var(--fg-h1);
-  --text-h2: var(--fg-h2);
-  --text-h3: var(--fg-h3);
-  --text-h4: var(--fg-h4);
-  --text-lead: var(--fg-lead);
-
-  --spacing-section: var(--fg-section-y);
-  --spacing-gutter: var(--fg-gutter);
-  --spacing-header: var(--fg-header-h);
-}
-
-@theme {
-  /* Headings: Pragmatica (Adobe Fonts kit), Archivo as fallback. Body: Manrope Light. */
-  --font-display: "pragmatica", "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-sans: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-
-  --radius-btn: 10px;
-  --radius-panel: 15px;
-  --radius-card: 20px;
-
+  --color-ink: var(--color-text);
+  --color-muted: var(--color-text-muted);
+  --color-dim: var(--color-text-dim);
+  --color-line: var(--color-border);
+  --color-accent-ink: var(--color-accent-text, var(--color-accent));
   --breakpoint-md: 810px;
   --breakpoint-lg: 1200px;
-}
-
-/* ---------- Helpers Tailwind doesn't have ---------- */
-@utility bg-gradient-accent {
-  background-image: var(--fg-gradient);
-}
-@utility text-gradient-accent {
-  background-image: var(--fg-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-/* Page-width column with the site gutters */
-@utility container-site {
-  width: 100%;
-  max-width: calc(1200px + var(--fg-gutter) * 2);
-  margin-inline: auto;
-  padding-inline: var(--fg-gutter);
-}
-/* Card look: surface color, big radius, soft inner edge */
-@utility surface {
-  background-color: var(--fg-surface);
-  border-radius: var(--radius-card);
-  box-shadow: var(--fg-shadow-inset);
-}
-
-/* ---------- Base ---------- */
-@layer base {
-  html {
-    -webkit-text-size-adjust: 100%;
-    scroll-behavior: smooth;
-  }
-  body {
-    background-color: var(--fg-bg);
-    color: var(--fg-ink);
-    font-family: var(--font-sans);
-    font-size: 16px;
-    font-weight: 300;
-    line-height: 1.8;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    overflow-x: hidden;
-  }
-  h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-display);
-    font-weight: 500;
-  }
-  h1 { font-size: var(--fg-h1); line-height: 1.15; letter-spacing: -0.035em; }
-  h2 { font-size: var(--fg-h2); line-height: 1.2; letter-spacing: -0.03em; }
-  h3 { font-size: var(--fg-h3); line-height: 1.2; letter-spacing: -0.03em; }
-  h4 { font-size: var(--fg-h4); line-height: 1.4; letter-spacing: -0.02em; }
-  h5 { font-size: 19px; line-height: 1.4; letter-spacing: -0.02em; }
-  p { color: var(--fg-muted); }
-  strong, b { font-weight: 600; }
-  :focus-visible {
-    outline: 2px solid var(--fg-accent);
-    outline-offset: 3px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
 }

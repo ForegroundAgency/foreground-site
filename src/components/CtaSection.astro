@@ -1,34 +1,40 @@
 ---
 /**
- * Closing "book a call" card used at the bottom of pages.
- *   <CtaSection />                                    defaults
- *   <CtaSection heading="Not sure where to start?" text="…" button="Book a free call" />
+ * "Let's work together" block used at the bottom of several pages.
+ *   <CtaSection />
+ *   <CtaSection heading="…" text="…" button="…" />
+ * With no href, the button opens the Cal.com booking popup (src/scripts/booking.js).
+ * Pass `book` to keep the popup when you also pass a booking href.
  */
-import Badge from "@/components/Badge.astro";
-import Button from "@/components/Button.astro";
+import { SITE } from "@/config";
 
 interface Props {
   heading?: string;
   text?: string;
   button?: string;
-  badge?: string;
+  href?: string;
+  book?: boolean;
 }
 const {
-  heading = "Let's get you in the foreground",
-  text = "Book a free 20-minute call. We'll look at your site, your Google profile and your Instagram, and tell you what to fix first.",
-  button = "Book a free call",
-  badge = "Now booking new clients",
+  heading = "Let's work together",
+  text = "Join our subscription service and get your dream website designed and launched by experts. Start today, scale tomorrow!",
+  button = "Book your free intro call",
+  href,
+  book,
 } = Astro.props;
+const isBook = !href || book;
+const linkAttrs = isBook ? { target: "_blank", rel: "noopener", "data-book": "" } : {};
 ---
 
-<section class="py-section" aria-labelledby="cta-heading">
-  <div class="container-site">
-    <div class="surface theme-dark relative isolate grid justify-items-center gap-6 overflow-hidden bg-[#0f0f0f] px-10 py-[100px] text-center max-md:px-6 max-md:py-[70px]">
-      <div class="absolute inset-0 -z-10" style="background: var(--fg-glow)"></div>
-      <Badge>{badge}</Badge>
-      <h2 id="cta-heading" class="text-ink">{heading}</h2>
-      <p class="max-w-[520px] text-lead leading-[1.7]">{text}</p>
-      <Button book>{button}</Button>
+<cta-section>
+  <section class="section" aria-labelledby="cta-heading">
+    <div class="container">
+      <div class="cta surface" data-reveal>
+        <span class="badge"><span class="badge__dot"></span>Now booking site projects for Q4</span>
+        <h2 id="cta-heading">{heading}</h2>
+        <p class="lead">{text}</p>
+        <a class="btn btn--primary" href={href ?? SITE.bookingUrl} {...linkAttrs}>{button}</a>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
+</cta-section>

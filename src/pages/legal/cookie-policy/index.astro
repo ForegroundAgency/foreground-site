@@ -1,0 +1,25 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { url } from "@/lib/url";
+---
+
+<BaseLayout
+  title="Cookie Policy \u2014 Studio"
+  description="Websites, local search, and social for med spas and independent businesses."
+  ogTitle="Cookie Policy | Foreground"
+>
+    <section class="section" style="padding-top:calc(var(--header-h) + 120px)">
+      <div class="container with-sidebar">
+        <aside class="sidebar sidebar--text" aria-label="Legal pages"><h4>Legal Pages</h4><a href={url("legal/cookie-policy/")} aria-current="page">Cookie Policy</a><a href={url("legal/terms-of-service/")}>Terms of Service</a><a href={url("legal/privacy-policy/")}>Privacy Policy</a></aside>
+        <article class="prose">
+          <header style="display:grid;gap:30px">
+            <h1>Cookie Policy</h1>
+            <div class="updated"><h6>Last update</h6><p>April 1, 2025</p></div>
+          </header>
+          <section><h4>This is a fictional Cookie Policy page</h4><p>This Cookie Policy explains how we use cookies and similar technologies to recognize you when you visit our website. It describes the types of cookies we use and why we use them.</p></section><section><h4>What Are Cookies?</h4><p>Cookies are small text files stored on your device when you visit a website. They allow the website to remember your actions and preferences over time.</p></section><section><h4>How We Use Cookies</h4><p>We use cookies to improve the performance of our website, personalize content and ads, provide social media features, and analyze our traffic. By continuing to use our site, you consent to our use of cookies.</p></section><section><h4>How to Manage Cookies</h4><p>You can control the use of cookies through your browser settings. You can block or delete cookies, but please note that some website features may not function properly without them.</p></section><section><h4>Changes to This Cookie Policy</h4><p>We may update our Cookie Policy from time to time. Any changes will be posted on this page, with an updated &quot;Last update&quot;.</p></section>
+        </article>
+      </div>
+    </section>
+
+
+</BaseLayout>

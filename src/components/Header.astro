@@ -1,70 +1,69 @@
 ---
 /**
- * Fixed top navigation + mobile menu + the light/dark switch.
+ * Shared navigation, plus the light/dark switch (far top left, hides once
+ * the page scrolls; behaviour in src/scripts/main.js: initThemeSwitch).
  * Links come from NAV_LINKS in src/config.ts.
+ *
+ * The <site-header> wrapper tag is kept so the existing CSS selectors match.
  */
-import Button from "@/components/Button.astro";
-import ThemeSwitch from "@/components/ThemeSwitch.astro";
 import { NAV_LINKS, HEADER_CTA } from "@/config";
 import { asset, url } from "@/lib/url";
 
 interface Props {
   active?: string;
 }
-const { active } = Astro.props;
+const { active = "" } = Astro.props;
 ---
 
-<header class="pointer-events-none fixed inset-x-0 top-5 z-50 max-md:top-2.5" data-header>
-  <div class="container-site">
-    <div
-      class="pointer-events-auto flex rounded-card shadow-inset min-h-header flex-wrap items-center justify-between gap-6 bg-surface/85 py-[15px] pr-[15px] pl-10 backdrop-blur-md max-md:gap-y-0 max-md:py-2 max-md:pr-2.5 max-md:pl-5"
-    >
-      <a href={url()} class="block leading-none" aria-label="Foreground home">
-        <img class="w-[150px] light:hidden max-md:w-[120px]" src={asset("brand/foreground-wordmark.png")} alt="Foreground" width="640" height="89" />
-        <img class="hidden w-[150px] light:block max-md:w-[120px]" src={asset("brand/foreground-wordmark-dark.svg")} alt="Foreground" width="640" height="89" />
-      </a>
-
-      <nav class="flex items-center gap-10 max-md:hidden" aria-label="Main">
-        {
-          NAV_LINKS.map((l) => (
-            <a href={url(l.href)} aria-current={l.id === active ? "page" : undefined} class="font-normal text-ink transition-colors hover:text-muted aria-[current=page]:text-muted">
-              {l.label}
-            </a>
-          ))
-        }
-      </nav>
-      <Button href={url(HEADER_CTA.href)} class="max-md:hidden">{HEADER_CTA.label}</Button>
-
-      <button
-        type="button"
-        class="group relative hidden size-10 max-md:block"
-        aria-expanded="false"
-        aria-controls="mobile-nav"
-        aria-label="Open menu"
-        data-menu-toggle
-      >
-        <span class="absolute top-[15px] left-2.5 h-0.5 w-5 rounded-sm bg-ink transition-all group-aria-expanded:top-[19px] group-aria-expanded:rotate-45"></span>
-        <span class="absolute top-[23px] left-4 h-0.5 w-3.5 rounded-sm bg-ink transition-all group-aria-expanded:top-[19px] group-aria-expanded:left-2.5 group-aria-expanded:w-5 group-aria-expanded:-rotate-45"></span>
-      </button>
-
-      <div id="mobile-nav" class="hidden basis-full max-md:grid max-md:max-h-0 max-md:gap-5 max-md:overflow-hidden max-md:transition-all max-md:duration-300 data-open:max-h-[420px] data-open:px-2.5 data-open:pt-5 data-open:pb-3" data-mobile-nav>
-        <nav class="flex flex-col items-start gap-4" aria-label="Mobile">
-          {NAV_LINKS.map((l) => <a href={url(l.href)} aria-current={l.id === active ? "page" : undefined} class="text-[19px] text-ink">{l.label}</a>)}
+<site-header active={active}>
+  <header class="site-header">
+    <div class="container">
+      <div class="site-header__bar surface">
+        <a class="site-header__logo" href={url()} aria-label="Foreground home">
+          <img class="logo-white" src={asset("assets/img/brand/foreground-wordmark.png")} alt="Foreground" width="640" height="89" />
+          <img class="logo-ink" src={asset("assets/img/brand/foreground-wordmark-dark.svg")} alt="Foreground" width="640" height="89" />
+        </a>
+        <nav class="site-nav" aria-label="Main">
+          {NAV_LINKS.map((l) => <a href={url(l.href)} aria-current={l.id === active ? "page" : undefined}>{l.label}</a>)}
         </nav>
-        <Button href={url(HEADER_CTA.href)} block>{HEADER_CTA.label}</Button>
+        <a class="btn btn--primary" href={url(HEADER_CTA.href)}>{HEADER_CTA.label}</a>
+        <button class="site-header__toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+          <span></span><span></span>
+        </button>
+        <div class="site-header__mobile" id="mobile-nav">
+          <nav class="site-nav" aria-label="Mobile">
+            {NAV_LINKS.map((l) => <a href={url(l.href)} aria-current={l.id === active ? "page" : undefined}>{l.label}</a>)}
+          </nav>
+          <a class="btn btn--primary btn--block" href={url(HEADER_CTA.href)}>{HEADER_CTA.label}</a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <!-- Light / dark switch: far top left, hides once the page scrolls -->
+  <div class="theme-switch" data-theme-switch>
+    <div class="container">
+      <div class="theme-switch__wrap">
+        <button class="theme-switch__btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="theme-menu" aria-label="Color theme">
+          <svg class="theme-switch__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z"></path></svg>
+          <svg class="theme-switch__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"></path></svg>
+        </button>
+        <div class="theme-switch__menu surface" id="theme-menu" role="radiogroup" aria-label="Color theme" hidden>
+          <button type="button" role="radio" aria-checked="false" data-value="light">Light</button>
+          <button type="button" role="radio" aria-checked="false" data-value="dark">Dark</button>
+          <button type="button" role="radio" aria-checked="false" data-value="system">Match my device</button>
+        </div>
       </div>
     </div>
   </div>
-</header>
-<ThemeSwitch />
+</site-header>
 
 <script>
-  const toggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
-  const panel = document.querySelector<HTMLElement>("[data-mobile-nav]");
+  // Mobile menu toggle
+  const header = document.querySelector<HTMLElement>(".site-header");
+  const toggle = document.querySelector<HTMLButtonElement>(".site-header__toggle");
   toggle?.addEventListener("click", () => {
-    const open = toggle.getAttribute("aria-expanded") !== "true";
+    const open = header!.toggleAttribute("data-open");
     toggle.setAttribute("aria-expanded", String(open));
     toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-    panel?.toggleAttribute("data-open", open);
   });
 </script>

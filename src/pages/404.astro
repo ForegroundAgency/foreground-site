@@ -1,15 +1,18 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import Button from "@/components/Button.astro";
 import { url } from "@/lib/url";
 ---
 
-<BaseLayout title="Page not found">
-  <section class="pt-[calc(var(--fg-header-h)+140px)] pb-section">
-    <div class="container-site grid justify-items-center gap-6 text-center">
+<BaseLayout
+  title="Page not found \u2014 Studio"
+  description="Websites, local search, and social for med spas and independent businesses."
+  ogTitle="Page not found | Foreground"
+>
+    <section class="container not-found">
       <h1>Page not found</h1>
-      <p class="text-lead">That page moved or never existed.</p>
-      <Button href={url()}>Back to home</Button>
-    </div>
-  </section>
+      <p class="lead">The page you are looking for doesn't exist or has been moved.</p>
+      <a class="btn btn--primary" href={url("")}>Return to homepage</a>
+    </section>
+
+
 </BaseLayout>
