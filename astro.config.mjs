@@ -13,6 +13,9 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   site: "https://foregroundagency.github.io",
   base: "/foreground-site",
+  // Keep the HTML whitespace as written: the ported pages rely on spaces
+  // between inline elements (e.g. the split hero headline).
+  compressHTML: false,
   vite: {
     plugins: [tailwindcss()],
   },

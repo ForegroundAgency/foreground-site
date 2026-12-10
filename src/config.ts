@@ -11,7 +11,7 @@ export const SITE = {
   description:
     "We help med spas get found, look the part and get booked: websites, Google ranking, reviews and booking.",
   /** Share image for link previews (in /public) */
-  ogImage: "brand/og-image.png",
+  ogImage: "assets/img/brand/og-image.png",
 } as const;
 
 export type NavLink = { id: string; label: string; href: string };
@@ -46,7 +46,7 @@ export const FOOTER_COLUMNS: { title: string; links: Omit<NavLink, "id">[] }[] =
 
 // TODO: swap in the real profile URLs
 export const SOCIALS = [
+  { label: "X", href: "https://x.com", icon: "x" },
   { label: "Instagram", href: "https://instagram.com", icon: "instagram" },
   { label: "LinkedIn", href: "https://linkedin.com", icon: "linkedin" },
-  { label: "X", href: "https://x.com", icon: "x" },
 ] as const;

@@ -28,25 +28,34 @@ npm run dev        # http://localhost:4321/foreground-site/
 ```
 src/
   config.ts            site name, email, booking link, nav, footer, socials
-  styles/global.css    Tailwind + design tokens (colors, fonts, radii, type scale)
   layouts/
-    BaseLayout.astro   <head>, link previews, fonts, header, footer
-  components/          Header, Footer, ThemeSwitch, Button, Badge, CtaSection…
+    BaseLayout.astro   <head>, link previews, stylesheets, header, footer, page script
+  components/          Header, Footer, CtaSection, Button, Badge, ThemeScript
   pages/               one file per page (index.astro → /, services/index.astro → /services/)
-  scripts/booking.ts   Cal.com popup for "Book a free call" buttons
-  lib/url.ts           url() helper for internal links
-public/                files served as-is (logo, favicon, share image)
+  scripts/
+    main.js            page behaviour: theme switch, reveals, accordions, stage rail, forms…
+    booking.js         Cal.com popup for any link with data-book
+    case-preview.js    the live-site / before-screenshot viewer on case studies
+  styles/global.css    Tailwind (prefixed tw:) for new work
+  lib/url.ts           url() helper for internal links and files in /public
+public/assets/
+  css/                 the site's stylesheets, ported as-is from the old site
+  img/                 images
 ```
 
 ### Styling
 
-Tailwind utilities, with the brand tokens exposed as Tailwind names in `src/styles/global.css`:
-`bg-bg`, `bg-surface`, `bg-surface-2`, `text-ink`, `text-muted`, `text-dim`, `border-line`,
-`text-accent-ink`, `bg-gradient-accent`, `text-gradient-accent`, `rounded-card`, `shadow-inset`,
-`font-display`, `py-section`, `container-site`, `surface`.
+The pages were ported from the old site with their markup and stylesheets unchanged, so they
+look and behave exactly the same. Those stylesheets live in `public/assets/css/` and
+`BaseLayout` links them on every page (`tokens`, `base`, `components`, `home-light`), plus any
+extras a page lists in its `css` prop, e.g. `css={["home.css", "services.css"]}`.
 
-They follow light/dark on their own. For one-off tweaks use the `dark:` / `light:` variants.
-Each page starts in light mode unless it passes `theme="dark"` to `BaseLayout`.
+Tailwind is set up for new work, with a `tw:` prefix so it never clashes with the site's own
+class names: `tw:flex tw:gap-4 tw:bg-surface tw:text-muted`. Brand tokens have short names
+(`surface`, `ink`, `muted`, `dim`, `line`, `accent-ink`) and follow light/dark automatically.
+
+Each page starts in dark mode unless it passes `theme="light"` to `BaseLayout`
+(Home, Services, About and Case Studies start light, as before).
 
 ### Links
 
@@ -54,6 +63,7 @@ Always build internal links with `url()` so they work on the preview address and
 
 ```astro
 <a href={url("services/")}>Services</a>
+<img src={url("assets/img/brand/og-image.png")} alt="" />
 ```
 
 ## Workflow

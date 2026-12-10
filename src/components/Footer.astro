@@ -1,56 +1,51 @@
 ---
 /**
- * Site footer. Always dark (the .theme-dark class re-applies the dark tokens
- * even when the page is in light mode). Columns and socials: src/config.ts.
+ * Shared footer. Columns, socials and email: src/config.ts.
+ * The <site-footer> wrapper tag is kept so the existing CSS selectors match
+ * (it stays dark in light mode).
  */
 import { SITE, FOOTER_COLUMNS, SOCIALS } from "@/config";
 import { asset, url } from "@/lib/url";
 
 const year = new Date().getFullYear();
 const icons: Record<string, string> = {
+  x: "M214.75,211.71l-62.6-98.38,61.77-67.95a8,8,0,0,0-11.84-10.76L143.24,99.34,102.75,35.71A8,8,0,0,0,96,32H48a8,8,0,0,0-6.75,12.3l62.6,98.37-61.77,68a8,8,0,1,0,11.84,10.76l58.84-64.72,40.49,63.63A8,8,0,0,0,160,224h48a8,8,0,0,0,6.75-12.29ZM164.39,208,62.57,48h29L193.43,208Z",
   instagram:
     "M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z",
   linkedin:
     "M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z",
-  x: "M214.75,211.71l-62.6-98.38,61.77-67.95a8,8,0,0,0-11.84-10.76L143.24,99.34,102.75,35.71A8,8,0,0,0,96,32H48a8,8,0,0,0-6.75,12.3l62.6,98.37-61.77,68a8,8,0,1,0,11.84,10.76l58.84-64.72,40.49,63.63A8,8,0,0,0,160,224h48a8,8,0,0,0,6.75-12.29ZM164.39,208,62.57,48h29L193.43,208Z",
 };
 ---
 
-<footer class="theme-dark mt-section border-t border-line bg-[#080808] pt-[70px] pb-[50px] text-ink">
-  <div class="container-site grid grid-cols-2 items-start gap-10 md:grid-cols-[2fr_1fr_1fr_auto]">
-    <div class="col-span-2 grid gap-5 md:col-span-1">
-      <a href={url()} class="flex items-center gap-3.5 leading-none" aria-label="Foreground home">
-        <img src={asset("brand/foreground-badge.png")} alt="" width="44" height="44" class="size-11" />
-        <img src={asset("brand/foreground-wordmark.png")} alt="Foreground" width="640" height="89" class="w-[150px]" />
-      </a>
-      <p class="max-w-[30ch] text-[15px]">{SITE.tagline}</p>
-      <a href={`mailto:${SITE.email}`} class="w-fit text-sm text-muted transition-colors hover:text-ink">{SITE.email}</a>
-      <p class="text-sm text-dim">© {year} Foreground. All rights reserved.</p>
-    </div>
-
-    {
-      FOOTER_COLUMNS.map((col) => (
-        <div class="grid gap-3">
-          <h5 class="mb-1.5 text-base">{col.title}</h5>
-          {col.links.map((l) => (
-            <a href={url(l.href)} class="text-sm text-muted transition-colors hover:text-ink">
-              {l.label}
-            </a>
-          ))}
-        </div>
-      ))
-    }
-
-    <div class="flex gap-2.5">
+<site-footer>
+  <footer class="site-footer">
+    <div class="container site-footer__grid">
+      <div class="site-footer__brand">
+        <a class="site-footer__logo" href={url()} aria-label="Foreground home">
+          <img src={asset("assets/img/brand/foreground-badge.png")} alt="" width="256" height="256" />
+          <img src={asset("assets/img/brand/foreground-wordmark.png")} alt="Foreground" width="640" height="89" />
+        </a>
+        <p class="site-footer__tagline">{SITE.tagline}</p>
+        <a class="site-footer__email" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        <p class="dim">© {year} Foreground. All rights reserved.</p>
+      </div>
       {
-        SOCIALS.map((s) => (
-          <a href={s.href} target="_blank" rel="noopener" aria-label={s.label} class="grid size-9 place-items-center rounded-lg bg-surface shadow-inset">
-            <svg viewBox="0 0 256 256" class="size-[18px] fill-ink" aria-hidden="true">
-              <path d={icons[s.icon]} />
-            </svg>
-          </a>
+        FOOTER_COLUMNS.map((c) => (
+          <div class="site-footer__col">
+            <h5>{c.title}</h5>
+            {c.links.map((l) => <a href={url(l.href)}>{l.label}</a>)}
+          </div>
         ))
       }
+      <div class="socials">
+        {
+          SOCIALS.map((s) => (
+            <a href={s.href} target="_blank" rel="noopener" aria-label={s.label}>
+              <svg viewBox="0 0 256 256" aria-hidden="true"><path d={icons[s.icon]} /></svg>
+            </a>
+          ))
+        }
+      </div>
     </div>
-  </div>
-</footer>
+  </footer>
+</site-footer>

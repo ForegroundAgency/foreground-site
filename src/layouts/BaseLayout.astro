@@ -1,11 +1,16 @@
 ---
 /**
  * Every page uses this layout: <head> (meta, link previews, fonts, theme),
- * header, footer and the booking popup script.
+ * header, footer, and the shared page script.
  *
- *   <BaseLayout title="Services" description="…" active="services">
- *     …page content…
+ *   <BaseLayout title="Services | Foreground" description="…" active="services"
+ *               theme="light" css={["home.css", "services.css"]}>
+ *     …page content (goes inside <main>)…
  *   </BaseLayout>
+ *
+ * Styles: the original stylesheets live in public/assets/css. Every page gets
+ * tokens, base, components and home-light; list any extra ones in `css`, in
+ * the order they should load.
  */
 import "@/styles/global.css";
 import ThemeScript from "@/components/ThemeScript.astro";
@@ -15,28 +20,39 @@ import { SITE } from "@/config";
 import { asset } from "@/lib/url";
 
 interface Props {
-  /** Page name; " | Foreground" is added. Leave out on the homepage. */
-  title?: string;
+  /** Full browser-tab title */
+  title: string;
   description?: string;
-  /** Which nav link to mark as current */
+  /** Link-preview title/description; default to title/description */
+  ogTitle?: string;
+  ogDescription?: string;
+  /** Nav link to mark as current: home | services | about | case-studies */
   active?: string;
-  /** The theme this page starts in when the visitor hasn't picked one */
-  theme?: "light" | "dark";
-  /** Share image path in /public, if this page has its own */
-  image?: string;
+  /** Starting theme when the visitor hasn't picked one. Leave out for dark. */
+  theme?: "light";
+  /** Extra stylesheets from public/assets/css, e.g. ["home.css"] */
+  css?: string[];
+  /** Class on <main>, e.g. "page-grid" */
+  mainClass?: string;
 }
 
 const {
   title,
   description = SITE.description,
-  active,
-  theme = "light",
-  image = SITE.ogImage,
+  ogTitle = title,
+  ogDescription = description,
+  active = "",
+  theme,
+  css = [],
+  mainClass,
 } = Astro.props;
 
-const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} | Websites, Google ranking and booking for med spas`;
-const canonical = new URL(Astro.url.pathname, Astro.site);
-const imageUrl = new URL(asset(image), Astro.site);
+const pageUrl = new URL(Astro.url.pathname, Astro.site);
+const imageUrl = new URL(asset(SITE.ogImage), Astro.site);
+const styles = ["tokens.css", "base.css", "components.css", ...css.filter((c) => c !== "home-light.css")];
+// home-light.css goes after home.css but before page-specific sheets, as on the old site
+const lightIndex = styles.includes("home.css") ? styles.indexOf("home.css") + 1 : 3;
+styles.splice(lightIndex, 0, "home-light.css");
 ---
 
 <!doctype html>
@@ -45,49 +61,37 @@ const imageUrl = new URL(asset(image), Astro.site);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <ThemeScript />
-    <title>{fullTitle}</title>
+    <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    <meta name="generator" content={Astro.generator} />
-
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={ogDescription} />
     <!-- Link previews (iMessage, WhatsApp, Slack, LinkedIn…) -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE.name} />
-    <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    <meta property="og:url" content={pageUrl} />
     <meta property="og:image" content={imageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="The Foreground logo on a black background" />
     <meta name="twitter:card" content="summary_large_image" />
-
     <meta name="theme-color" content={theme === "light" ? "#f5f5f7" : "#000000"} />
-    <link rel="icon" type="image/png" href={asset("brand/favicon.png")} />
-    <link rel="apple-touch-icon" href={asset("brand/apple-touch-icon.png")} />
-
-    <!-- Fonts: Pragmatica (Adobe Fonts kit) for headings, Manrope for body -->
+    <link rel="icon" type="image/png" href={asset("assets/img/brand/favicon.png")} />
+    <link rel="apple-touch-icon" href={asset("assets/img/brand/apple-touch-icon.png")} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://use.typekit.net/gvl5nes.css" />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Manrope:wght@300;400;500;600&display=swap"
-    />
+    {styles.map((s) => <link rel="stylesheet" href={asset(`assets/css/${s}`)} />)}
+    <slot name="head" />
   </head>
   <body>
-    <a
-      href="#main"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-btn focus:bg-surface focus:px-4 focus:py-2"
-      >Skip to content</a
-    >
+    <a class="skip-link" href="#main">Skip to content</a>
     <Header active={active} />
-    <main id="main">
+    <main id="main" class={mainClass}>
       <slot />
     </main>
     <Footer />
+    <slot name="after" />
     <script>
-      import "@/scripts/booking";
+      import "@/scripts/main.js";
     </script>
   </body>
 </html>

@@ -2,3 +2,7 @@ dist
 .astro
 node_modules
 package-lock.json
+# Ported pages and stylesheets: whitespace between inline elements matters,
+# so don't let `npm run format` rewrap them.
+src/pages
+public/assets
