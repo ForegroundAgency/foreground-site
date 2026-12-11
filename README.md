@@ -3,8 +3,7 @@
 The Foreground website, rebuilt with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com).
 Pages are being ported from the old static site (`NauticaHarvin/StealthMode`) one at a time.
 
-- **Preview:** https://foregroundagency.github.io/foreground-site/
-- **Live (after cutover):** https://foregroundagency.com
+- **Live:** https://foregroundagency.com (shows the coming soon page until launch)
 
 ## Run it locally
 
@@ -12,7 +11,7 @@ Needs Node 22.23.4 or newer (`nvm use` picks it up from `.nvmrc`).
 
 ```bash
 npm install
-npm run dev        # http://localhost:4321/foreground-site/
+npm run dev        # http://localhost:4321/
 ```
 
 | Command           | What it does                                  |
@@ -83,10 +82,8 @@ real site so you can keep building.
   (or `npm run build && npm run preview` to see exactly what will deploy).
 - Designs live in `src/components/coming-soon/`; the switch is `src/middleware.ts`.
 
-## Domain cutover (when every page is ported)
+## Domain
 
-1. `astro.config.mjs`: set `site` to `https://foregroundagency.com` and delete `base`.
-2. Add `public/CNAME` containing `foregroundagency.com`.
-3. Repo **Settings → Pages**: custom domain `foregroundagency.com`.
-4. Cloudflare: point the `www` CNAME at `foregroundagency.github.io`.
-5. Remove the domain from the old repo, then turn on **Enforce HTTPS** here.
+foregroundagency.com points here: `public/CNAME` holds the domain, repo **Settings → Pages** has it as
+the custom domain, and Cloudflare's `www` CNAME points at `foregroundagency.github.io` (the four A
+records point at GitHub Pages). The old site lives on at nauticaharvin.github.io/StealthMode/.
