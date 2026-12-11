@@ -1,0 +1,43 @@
+---
+/**
+ * Coming soon 4, "Marquee" (light): headline between two rows of services
+ * scrolling in opposite directions.
+ */
+import Logo from "./Logo.astro";
+import Actions from "./Actions.astro";
+
+const rowA = ["SEO, GEO and AEO", "Google Business Profile", "Paid ads", "Website uplift", "Photo and video"];
+const rowB = ["Social content", "Visual identity", "Booking setup", "SMS marketing", "Analytics"];
+---
+
+<section class="tw:relative tw:grid tw:min-h-dvh tw:content-center tw:gap-14 tw:overflow-hidden tw:py-20 tw:max-md:gap-10">
+  <div class="tw:absolute tw:inset-0 tw:-z-10" style="background: linear-gradient(180deg, #fbeefb 0%, var(--color-bg) 60%)" aria-hidden="true"></div>
+
+  <div class="cs-rail" aria-hidden="true">
+    <div class="cs-rail__track">{[...rowA, ...rowA, ...rowA, ...rowA].map((t) => <span class="pill">{t}</span>)}</div>
+  </div>
+
+  <div class="tw:grid tw:justify-items-center tw:gap-7 tw:px-6 tw:text-center">
+    <Logo class="tw:w-[190px]" />
+    <span class="badge"><span class="badge__dot"></span>Launching soon</span>
+    <h1 class="tw:max-w-[16ch] tw:text-[clamp(38px,6vw,76px)] tw:leading-[1.05] tw:tracking-[-0.04em]">
+      Something worth <span class="grad-text">seeing</span> is on the way.
+    </h1>
+    <p class="lead tw:max-w-[540px]">
+      Ten services, one goal: get your med spa found, looking its best and booked. Our new site is almost here.
+    </p>
+    <Actions />
+  </div>
+
+  <div class="cs-rail cs-rail--reverse" aria-hidden="true">
+    <div class="cs-rail__track">{[...rowB, ...rowB, ...rowB, ...rowB].map((t) => <span class="pill">{t}</span>)}</div>
+  </div>
+</section>
+
+<style>
+  .cs-rail { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+  .cs-rail__track { display: flex; gap: 12px; width: max-content; animation: rail 40s linear infinite; }
+  .cs-rail--reverse .cs-rail__track { animation-direction: reverse; }
+  @keyframes rail { to { transform: translateX(calc(-50% - 6px)); } }
+  @media (prefers-reduced-motion: reduce) { .cs-rail__track { animation: none; } }
+</style>

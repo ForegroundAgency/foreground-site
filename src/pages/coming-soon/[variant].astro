@@ -1,0 +1,12 @@
+---
+/** Preview each coming soon design: /coming-soon/spotlight/, /search/, /focus/, /marquee/ */
+import ComingSoon from "@/components/coming-soon/ComingSoon.astro";
+import type { ComingSoonVariant } from "@/config";
+
+export function getStaticPaths() {
+  return (["spotlight", "search", "focus", "marquee"] as const).map((variant) => ({ params: { variant } }));
+}
+const { variant } = Astro.params as { variant: ComingSoonVariant };
+---
+
+<ComingSoon variant={variant} />

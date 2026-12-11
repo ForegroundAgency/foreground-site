@@ -12,10 +12,13 @@
    .ring, .surface…). Brand tokens have short names: tw:bg-surface,
    tw:text-ink, tw:text-muted, tw:border-line, tw:text-accent-ink. They
    follow light/dark automatically; for one-offs use tw:dark: / tw:light:.
+   Utilities are marked !important so a tw: class always beats the site's
+   own element rules (e.g. base.css sets every img to display:block, which
+   would otherwise cancel tw:hidden).
    ========================================================================== */
 @layer theme, base, components, utilities;
 @import "tailwindcss/theme.css" layer(theme) prefix(tw);
-@import "tailwindcss/utilities.css" layer(utilities);
+@import "tailwindcss/utilities.css" layer(utilities) important;
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 @custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));

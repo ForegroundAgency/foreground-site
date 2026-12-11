@@ -14,6 +14,21 @@ export const SITE = {
   ogImage: "assets/img/brand/og-image.png",
 } as const;
 
+/**
+ * Launch switch.
+ *   live: false  -> the deployed site shows the coming soon page on every URL
+ *                   (npm run dev still shows the real site so you can keep building)
+ *   live: true   -> the real site goes out
+ * comingSoon picks the design: "spotlight" | "search" | "focus" | "marquee"
+ * (preview them all at /coming-soon/).
+ */
+export const LAUNCH = {
+  live: false,
+  comingSoon: "spotlight",
+} as const;
+
+export type ComingSoonVariant = "spotlight" | "search" | "focus" | "marquee";
+
 export type NavLink = { id: string; label: string; href: string };
 
 export const NAV_LINKS: NavLink[] = [

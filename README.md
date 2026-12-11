@@ -72,6 +72,17 @@ Always build internal links with `url()` so they work on the preview address and
 - Every PR runs a type-check and build (`.github/workflows/ci.yml`).
 - Merging to `main` deploys to GitHub Pages (`.github/workflows/deploy.yml`).
 
+## Coming soon page
+
+Until launch, the deployed site shows a coming soon page on every URL. `npm run dev` still shows the
+real site so you can keep building.
+
+- Switch it off: in `src/config.ts` set `LAUNCH.live` to `true`.
+- Pick the design: `LAUNCH.comingSoon` = `"spotlight"`, `"search"`, `"focus"` or `"marquee"`.
+- Preview all four: `/coming-soon/spotlight/`, `/coming-soon/search/`, `/coming-soon/focus/`, `/coming-soon/marquee/`
+  (or `npm run build && npm run preview` to see exactly what will deploy).
+- Designs live in `src/components/coming-soon/`; the switch is `src/middleware.ts`.
+
 ## Domain cutover (when every page is ported)
 
 1. `astro.config.mjs`: set `site` to `https://foregroundagency.com` and delete `base`.

@@ -1,0 +1,22 @@
+---
+/** Renders the chosen coming soon design as a full page. */
+import ComingSoonLayout from "@/layouts/ComingSoonLayout.astro";
+import Spotlight from "./Spotlight.astro";
+import Search from "./Search.astro";
+import Focus from "./Focus.astro";
+import Marquee from "./Marquee.astro";
+import type { ComingSoonVariant } from "@/config";
+
+interface Props {
+  variant: ComingSoonVariant;
+}
+const { variant } = Astro.props;
+const themes = { spotlight: "dark", search: "light", focus: "dark", marquee: "light" } as const;
+---
+
+<ComingSoonLayout theme={themes[variant]}>
+  {variant === "spotlight" && <Spotlight />}
+  {variant === "search" && <Search />}
+  {variant === "focus" && <Focus />}
+  {variant === "marquee" && <Marquee />}
+</ComingSoonLayout>
