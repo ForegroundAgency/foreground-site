@@ -24,7 +24,7 @@ export const SITE = {
  */
 export const LAUNCH = {
   live: false,
-  comingSoon: "spotlight",
+  comingSoon: "search",
 } as const;
 
 export type ComingSoonVariant = "spotlight" | "search" | "focus" | "marquee";
