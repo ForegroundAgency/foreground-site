@@ -11,8 +11,11 @@ import { asset } from "@/lib/url";
 
 interface Props {
   theme: "light" | "dark";
+  /** Theme under 810px wide, when the phone design differs */
+  mobileTheme?: "light" | "dark";
 }
-const { theme } = Astro.props;
+const { theme, mobileTheme = theme } = Astro.props;
+const color = { light: "#f5f5f7", dark: "#000000" };
 const title = "Foreground | Coming soon";
 const description = "Websites, Google ranking and booking for med spas. Our new site is almost ready.";
 const imageUrl = new URL(asset(SITE.ogImage), Astro.site);
@@ -34,7 +37,23 @@ const imageUrl = new URL(asset(SITE.ogImage), Astro.site);
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content={theme === "light" ? "#f5f5f7" : "#000000"} />
+    <meta name="theme-color" content={color[theme]} />
+    {
+      mobileTheme !== theme && (
+        <script is:inline define:vars={{ theme, mobileTheme, color }}>
+          // Phones get a different design, so switch the theme before paint (and on resize)
+          var mq = matchMedia("(max-width: 809px)");
+          var apply = function () {
+            var t = mq.matches ? mobileTheme : theme;
+            document.documentElement.dataset.theme = t;
+            var m = document.querySelector('meta[name="theme-color"]');
+            if (m) m.setAttribute("content", color[t]);
+          };
+          apply();
+          mq.addEventListener("change", apply);
+        </script>
+      )
+    }
     <link rel="icon" type="image/png" href={asset("assets/img/brand/favicon.png")} />
     <link rel="apple-touch-icon" href={asset("assets/img/brand/apple-touch-icon.png")} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

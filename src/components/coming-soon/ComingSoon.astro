@@ -1,5 +1,9 @@
 ---
-/** Renders the chosen coming soon design as a full page. */
+/**
+ * Renders coming soon designs as a full page.
+ *   <ComingSoon variant="search" />                        one design
+ *   <ComingSoon variant="search" mobile="spotlight" />     one for desktop, another under 810px
+ */
 import ComingSoonLayout from "@/layouts/ComingSoonLayout.astro";
 import Spotlight from "./Spotlight.astro";
 import Search from "./Search.astro";
@@ -9,14 +13,33 @@ import type { ComingSoonVariant } from "@/config";
 
 interface Props {
   variant: ComingSoonVariant;
+  mobile?: ComingSoonVariant;
 }
-const { variant } = Astro.props;
+const { variant, mobile = variant } = Astro.props;
 const themes = { spotlight: "dark", search: "light", focus: "dark", marquee: "light" } as const;
+const designs = { spotlight: Spotlight, search: Search, focus: Focus, marquee: Marquee };
+const Desktop = designs[variant];
+const Mobile = designs[mobile];
+const split = mobile !== variant;
 ---
 
-<ComingSoonLayout theme={themes[variant]}>
-  {variant === "spotlight" && <Spotlight />}
-  {variant === "search" && <Search />}
-  {variant === "focus" && <Focus />}
-  {variant === "marquee" && <Marquee />}
+<ComingSoonLayout theme={themes[variant]} mobileTheme={themes[mobile]}>
+  {
+    split ? (
+      <>
+        <div class="cs-desktop"><Desktop /></div>
+        <div class="cs-mobile"><Mobile /></div>
+      </>
+    ) : (
+      <Desktop />
+    )
+  }
 </ComingSoonLayout>
+
+<style is:global>
+  .cs-mobile { display: none; }
+  @media (max-width: 809px) {
+    .cs-desktop { display: none; }
+    .cs-mobile { display: block; }
+  }
+</style>

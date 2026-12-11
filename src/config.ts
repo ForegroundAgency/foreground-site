@@ -19,12 +19,12 @@ export const SITE = {
  *   live: false  -> the deployed site shows the coming soon page on every URL
  *                   (npm run dev still shows the real site so you can keep building)
  *   live: true   -> the real site goes out
- * comingSoon picks the design: "spotlight" | "search" | "focus" | "marquee"
- * (preview them all at /coming-soon/).
+ * comingSoon picks the design for desktop and for phones (under 810px wide):
+ * "spotlight" | "search" | "focus" | "marquee" (preview them all at /coming-soon/).
  */
 export const LAUNCH = {
   live: false,
-  comingSoon: "search",
+  comingSoon: { desktop: "search", mobile: "spotlight" },
 } as const;
 
 export type ComingSoonVariant = "spotlight" | "search" | "focus" | "marquee";
