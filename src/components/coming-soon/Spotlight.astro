@@ -1,13 +1,15 @@
 ---
 /**
  * Coming soon 1, "Spotlight" (dark): the homepage grid with a pink light that
- * follows the cursor, the wordmark, and one line.
+ * follows the cursor, the wordmark, one line, and the services scrolling
+ * along the bottom.
  */
 import Logo from "./Logo.astro";
 import Actions from "./Actions.astro";
+import ServiceRail from "./ServiceRail.astro";
 ---
 
-<section class="cs-spot tw:relative tw:isolate tw:grid tw:min-h-dvh tw:place-items-center tw:overflow-hidden tw:px-6 tw:py-24" data-spotlight>
+<section class="cs-spot tw:relative tw:isolate tw:grid tw:min-h-dvh tw:place-items-center tw:overflow-hidden tw:px-6 tw:pt-24 tw:pb-36" data-spotlight>
   <div class="cs-spot__grid" aria-hidden="true"></div>
   <div class="cs-spot__glow" aria-hidden="true"></div>
 
@@ -22,6 +24,8 @@ import Actions from "./Actions.astro";
     </p>
     <Actions />
   </div>
+
+  <ServiceRail class="tw:absolute tw:inset-x-0 tw:bottom-10" />
 </section>
 
 <style>
