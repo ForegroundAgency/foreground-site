@@ -1,0 +1,13 @@
+---
+/** Shared buttons for the coming soon screens: book a call + email. */
+import { SITE } from "@/config";
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<div class:list={["tw:flex tw:flex-wrap tw:items-center tw:justify-center tw:gap-x-6 tw:gap-y-4", className]}>
+  <a class="btn btn--primary" href={SITE.bookingUrl} target="_blank" rel="noopener" data-book>Book a free call</a>
+  <a class="tw:text-[15px] tw:text-muted tw:underline tw:decoration-line tw:underline-offset-4 tw:transition-colors tw:hover:text-ink" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+</div>

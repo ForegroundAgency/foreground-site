@@ -1,0 +1,52 @@
+---
+/**
+ * Coming soon 1, "Spotlight" (dark): the homepage grid with a pink light that
+ * follows the cursor, the wordmark, and one line.
+ */
+import Logo from "./Logo.astro";
+import Actions from "./Actions.astro";
+---
+
+<section class="cs-spot tw:relative tw:isolate tw:grid tw:min-h-dvh tw:place-items-center tw:overflow-hidden tw:px-6 tw:py-24" data-spotlight>
+  <div class="cs-spot__grid" aria-hidden="true"></div>
+  <div class="cs-spot__glow" aria-hidden="true"></div>
+
+  <div class="tw:grid tw:max-w-[760px] tw:justify-items-center tw:gap-8 tw:text-center">
+    <Logo class="tw:w-[220px] tw:max-md:w-[170px]" />
+    <span class="badge"><span class="badge__dot"></span>New site coming soon</span>
+    <h1 class="tw:text-[clamp(40px,7vw,84px)] tw:leading-[1.04] tw:tracking-[-0.04em]">
+      Stepping into the <span class="grad-text">foreground</span>.
+    </h1>
+    <p class="lead tw:max-w-[540px]">
+      Websites, Google ranking and booking for med spas. Our new site is almost ready. In the meantime, we're taking calls.
+    </p>
+    <Actions />
+  </div>
+</section>
+
+<style>
+  .cs-spot__grid {
+    position: absolute; inset: 0; z-index: -2;
+    background:
+      radial-gradient(circle, rgba(var(--color-accent-rgb), .5) 1.4px, transparent 2px) -1px -1px / 96px 96px,
+      linear-gradient(var(--mock-grid, rgba(255, 255, 255, .1)) 1px, transparent 1px) 0 0 / 48px 48px,
+      linear-gradient(90deg, var(--mock-grid, rgba(255, 255, 255, .1)) 1px, transparent 1px) 0 0 / 48px 48px;
+    mask-image: radial-gradient(ellipse 70% 65% at 50% 50%, #000 10%, transparent 75%);
+  }
+  .cs-spot__glow {
+    position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(520px circle at var(--x, 50%) var(--y, 40%), rgba(var(--color-accent-rgb), .22), transparent 60%);
+    transition: background .2s ease;
+  }
+</style>
+
+<script>
+  const el = document.querySelector<HTMLElement>("[data-spotlight]");
+  if (el && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    el.addEventListener("pointermove", (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--x", `${e.clientX - r.left}px`);
+      el.style.setProperty("--y", `${e.clientY - r.top}px`);
+    });
+  }
+</script>

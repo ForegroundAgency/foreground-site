@@ -1,0 +1,104 @@
+---
+/**
+ * Coming soon 2, "Search" (light): a search bar types "med spa near me" and
+ * Foreground climbs to the top of the results. The pitch, acted out.
+ */
+import Logo from "./Logo.astro";
+import Actions from "./Actions.astro";
+
+const others = ["Lakeview Aesthetics", "Glow Bar Chicago", "River North Skin Studio"];
+---
+
+<section class="tw:relative tw:grid tw:min-h-dvh tw:place-items-center tw:overflow-hidden tw:px-6 tw:py-20" data-search>
+  <div class="tw:absolute tw:inset-0 tw:-z-10" style="background: linear-gradient(180deg, #fbeefb 0%, var(--color-bg) 70%)" aria-hidden="true"></div>
+  <div class="tw:grid tw:w-full tw:max-w-[1080px] tw:items-center tw:gap-14 tw:lg:grid-cols-[1fr_minmax(0,480px)]">
+    <div class="tw:grid tw:justify-items-start tw:gap-7 tw:max-lg:justify-items-center tw:max-lg:text-center">
+      <Logo class="tw:w-[180px]" />
+      <span class="badge"><span class="badge__dot"></span>New site coming soon</span>
+      <h1 class="tw:text-[clamp(38px,5.6vw,68px)] tw:leading-[1.06] tw:tracking-[-0.035em]">
+        Be the first name they <span class="grad-text">find</span>.
+      </h1>
+      <p class="lead tw:max-w-[480px]">
+        That's what we do for med spas, and our own site is getting the same treatment. Launching soon.
+      </p>
+      <Actions class="tw:justify-start tw:max-lg:justify-center" />
+    </div>
+
+    <div class="surface tw:grid tw:gap-3 tw:p-5" aria-hidden="true">
+      <div class="tw:flex tw:items-center tw:gap-3 tw:rounded-full tw:bg-[var(--color-surface-2)] tw:px-5 tw:py-3.5">
+        <svg viewBox="0 0 24 24" class="tw:size-[18px] tw:fill-none tw:stroke-current tw:stroke-2 tw:text-muted"><circle cx="10.5" cy="10.5" r="6"></circle><path d="m15 15 5.5 5.5"></path></svg>
+        <span class="tw:text-[16px] tw:text-ink"><span data-typed></span><span class="cs-caret"></span></span>
+      </div>
+      <ol class="cs-results tw:m-0 tw:grid tw:list-none tw:gap-2.5 tw:p-0" data-results>
+        {
+          others.map((name, i) => (
+            <li class="cs-result" style={`--row:${i}`}>
+              <span class="cs-result__pin"></span>
+              <span class="tw:grid">
+                <b class="tw:font-medium tw:text-ink">{name}</b>
+                <small class="tw:text-[13px] tw:text-muted">Med spa · ★ 4.{6 - i} · Chicago</small>
+              </span>
+            </li>
+          ))
+        }
+        <li class="cs-result cs-result--us" style="--row:3" data-us>
+          <span class="cs-result__pin cs-result__pin--us"></span>
+          <span class="tw:grid">
+            <b class="tw:font-medium tw:text-ink">Your practice</b>
+            <small class="tw:text-[13px] tw:text-muted">Found first, booked first</small>
+          </span>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cs-caret { display: inline-block; width: 1.5px; height: 1.1em; margin-left: 2px; vertical-align: -3px; background: var(--color-text); animation: caret 1s steps(1) infinite; }
+  @keyframes caret { 50% { opacity: 0; } }
+  .cs-results { position: relative; }
+  .cs-result {
+    --row-h: 68px;
+    display: flex; align-items: center; gap: 14px; height: var(--row-h); padding: 0 16px; border-radius: 14px; min-width: 0;
+    background: var(--color-bg); box-shadow: var(--shadow-inset);
+    opacity: 0; transform: translateY(8px);
+    transition: opacity .5s ease, transform .8s cubic-bezier(.2, .8, .2, 1), box-shadow .4s ease;
+    transition-delay: calc(var(--row) * 120ms);
+  }
+  [data-search].is-searched .cs-result { opacity: 1; transform: none; }
+  [data-search].is-ranked .cs-result { transition-delay: 0ms; transform: translateY(calc(var(--row-h) + 10px)); }
+  [data-search].is-ranked .cs-result--us { transform: translateY(calc(-3 * (var(--row-h) + 10px))); box-shadow: var(--shadow-inset), 0 0 0 1.5px rgba(var(--color-accent-rgb), .55), 0 14px 30px -16px rgba(var(--color-accent-rgb), .6); }
+  .cs-result > span:last-child { min-width: 0; }
+  .cs-result small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cs-result__pin { flex-shrink: 0; width: 12px; height: 12px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: #a7a7b0; }
+  .cs-result__pin--us { background: var(--gradient-accent); box-shadow: 0 0 12px rgba(var(--color-accent-rgb), .7); }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-search]");
+  const typed = root?.querySelector<HTMLElement>("[data-typed]");
+  if (root && typed) {
+    const query = "med spa near me";
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+    const run = async () => {
+      root.classList.remove("is-searched", "is-ranked");
+      typed.textContent = "";
+      for (const ch of query) {
+        typed.textContent += ch;
+        await sleep(reduce ? 0 : 70);
+      }
+      await sleep(300);
+      root.classList.add("is-searched");
+      await sleep(1500);
+      root.classList.add("is-ranked");
+    };
+    if (reduce) {
+      typed.textContent = query;
+      root.classList.add("is-searched", "is-ranked");
+    } else {
+      run();
+      setInterval(run, 9000);
+    }
+  }
+</script>

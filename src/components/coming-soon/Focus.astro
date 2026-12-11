@@ -1,0 +1,67 @@
+---
+/**
+ * Coming soon 3, "Focus" (dark): treatment names drift blurred in the
+ * background while the headline sharpens into focus.
+ */
+import Logo from "./Logo.astro";
+import Actions from "./Actions.astro";
+
+const words = [
+  { t: "Botox", x: 8, y: 14, s: 1 },
+  { t: "Lip filler", x: 70, y: 10, s: 0.9 },
+  { t: "Hydrafacial", x: 80, y: 46, s: 1.1 },
+  { t: "Laser hair removal", x: 4, y: 52, s: 0.85 },
+  { t: "Microneedling", x: 62, y: 80, s: 1 },
+  { t: "IV therapy", x: 14, y: 84, s: 0.9 },
+  { t: "Chemical peel", x: 36, y: 6, s: 0.8 },
+  { t: "Med spa near me", x: 40, y: 90, s: 0.85 },
+];
+---
+
+<section class="tw:relative tw:isolate tw:grid tw:min-h-dvh tw:place-items-center tw:overflow-hidden tw:px-6 tw:py-24">
+  <div class="tw:absolute tw:inset-0 tw:-z-10" style="background: var(--glow-accent)" aria-hidden="true"></div>
+  <div class="tw:absolute tw:inset-0 tw:-z-10" aria-hidden="true">
+    {
+      words.map((w, i) => (
+        <span class="cs-word" style={`left:${w.x}%;top:${w.y}%;--s:${w.s};--i:${i}`}>
+          {w.t}
+        </span>
+      ))
+    }
+  </div>
+
+  <div class="tw:grid tw:max-w-[820px] tw:justify-items-center tw:gap-8 tw:text-center">
+    <Logo class="tw:w-[200px] tw:max-md:w-[160px]" />
+    <h1 class="cs-focus tw:text-[clamp(42px,7.4vw,92px)] tw:leading-[1.02] tw:tracking-[-0.045em]">
+      Coming into <span class="grad-text">focus</span>.
+    </h1>
+    <p class="lead tw:max-w-[520px]">
+      Step out of the background. The new Foreground site launches soon. Until then, let's talk about yours.
+    </p>
+    <Actions />
+  </div>
+</section>
+
+<style>
+  .cs-word {
+    position: absolute; white-space: nowrap;
+    font-family: var(--font-display); font-size: calc(clamp(22px, 3.2vw, 44px) * var(--s));
+    color: var(--color-text); opacity: .16; filter: blur(6px);
+    animation: drift 14s ease-in-out infinite alternate;
+    animation-delay: calc(var(--i) * -1.7s);
+  }
+  @keyframes drift {
+    from { transform: translate(-50%, -50%) translate(-14px, 6px); }
+    to { transform: translate(-50%, -50%) translate(14px, -8px); }
+  }
+  .cs-focus { animation: focusIn 2.2s cubic-bezier(.2, .8, .2, 1) both .2s; }
+  @keyframes focusIn {
+    from { filter: blur(18px); opacity: .2; letter-spacing: .02em; }
+    to { filter: blur(0); opacity: 1; }
+  }
+  @media (max-width: 809px) { .cs-word { opacity: .1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .cs-word, .cs-focus { animation: none; }
+    .cs-word { transform: translate(-50%, -50%); }
+  }
+</style>

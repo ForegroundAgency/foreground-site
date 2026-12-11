@@ -1,0 +1,13 @@
+---
+/** Foreground wordmark: white on dark, ink on light. */
+import { asset } from "@/lib/url";
+interface Props {
+  class?: string;
+}
+const { class: className = "tw:w-[200px]" } = Astro.props;
+---
+
+<span class:list={["tw:block", className]}>
+  <img class="tw:w-full tw:light:hidden" src={asset("assets/img/brand/foreground-wordmark.png")} alt="Foreground" width="640" height="89" />
+  <img class="tw:hidden tw:w-full tw:light:block" src={asset("assets/img/brand/foreground-wordmark-dark.svg")} alt="Foreground" width="640" height="89" />
+</span>
