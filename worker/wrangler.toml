@@ -6,8 +6,14 @@ name = "foreground-api"
 main = "src/index.js"
 compatibility_date = "2026-12-01"
 
-# Runs on the site's own domain, so the form posts to /api/audit.
-# Needs the domain's DNS record proxied through Cloudflare (orange cloud).
+# Public address that always works, whatever the site's DNS does:
+#   https://foreground-api.nauticaharvin17.workers.dev/api/audit
+#   https://foreground-api.nauticaharvin17.workers.dev/api/cal-webhook
+workers_dev = true
+
+# Also answers on the site's own domain, but only once the domain's DNS
+# record is proxied through Cloudflare (orange cloud). Right now GitHub Pages
+# answers foregroundagency.com directly, so use the workers.dev address above.
 routes = [
   { pattern = "foregroundagency.com/api/*", zone_name = "foregroundagency.com" },
   { pattern = "www.foregroundagency.com/api/*", zone_name = "foregroundagency.com" }
