@@ -35,7 +35,7 @@ No terminal? In the Cloudflare dashboard: **Workers & Pages > Create > Worker**,
 
 ### 3. Cal.com
 **Settings > Developer > Webhooks > New**
-- Subscriber URL: `https://foregroundagency.com/api/cal-webhook`
+- Subscriber URL: `https://foreground-api.nauticaharvin17.workers.dev/api/cal-webhook`
 - Events: Booking created, Booking rescheduled, Booking cancelled
 - Secret: the same string you used for `CAL_WEBHOOK_SECRET`
 
