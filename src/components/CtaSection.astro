@@ -3,10 +3,12 @@
  * "Let's work together" block used at the bottom of several pages.
  *   <CtaSection />
  *   <CtaSection heading="…" text="…" button="…" />
- * With no href, the button opens the Cal.com booking popup (src/scripts/booking.js).
- * Pass `book` to keep the popup when you also pass a booking href.
+ * With no href, the button goes to the free audit form (/audit/), which routes
+ * each lead to the booking page or the video audit. Pass `book` to open the
+ * Cal.com popup instead (skips the form, so use it sparingly).
  */
 import { SITE } from "@/config";
+import { url } from "@/lib/url";
 
 interface Props {
   heading?: string;
@@ -22,7 +24,7 @@ const {
   href,
   book,
 } = Astro.props;
-const isBook = !href || book;
+const isBook = !!book;
 const linkAttrs = isBook ? { target: "_blank", rel: "noopener", "data-book": "" } : {};
 ---
 
@@ -33,7 +35,7 @@ const linkAttrs = isBook ? { target: "_blank", rel: "noopener", "data-book": "" 
         <span class="badge"><span class="badge__dot"></span>Now booking site projects for Q4</span>
         <h2 id="cta-heading">{heading}</h2>
         <p class="lead">{text}</p>
-        <a class="btn btn--primary" href={href ?? SITE.bookingUrl} {...linkAttrs}>{button}</a>
+        <a class="btn btn--primary" href={isBook ? (href ?? SITE.bookingUrl) : (href ?? url("audit/"))} {...linkAttrs}>{button}</a>
       </div>
     </div>
   </section>
