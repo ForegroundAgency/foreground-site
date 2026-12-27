@@ -81,24 +81,43 @@ const others = ["Lakeview Aesthetics", "Glow Bar Chicago", "River North Skin Stu
     const query = "med spa near me";
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
-    const run = async () => {
-      root.classList.remove("is-searched", "is-ranked");
-      typed.textContent = "";
-      for (const ch of query) {
-        typed.textContent += ch;
-        await sleep(reduce ? 0 : 70);
+
+    // One loop at a time. Each loop gets an id; starting a new one (or hiding
+    // the tab) bumps the id, and any older loop stops at its next step.
+    // The old setInterval version could stack loops when the browser slowed
+    // timers in a background tab, and they all typed into the box at once
+    // ("mmmmmm...").
+    let current = 0;
+    const loop = async (id: number) => {
+      const live = () => id === current;
+      while (live()) {
+        root.classList.remove("is-searched", "is-ranked");
+        typed.textContent = "";
+        for (let i = 1; i <= query.length; i++) {
+          if (!live()) return;
+          typed.textContent = query.slice(0, i);
+          await sleep(70);
+        }
+        await sleep(300);
+        if (!live()) return;
+        root.classList.add("is-searched");
+        await sleep(1500);
+        if (!live()) return;
+        root.classList.add("is-ranked");
+        await sleep(6000);
       }
-      await sleep(300);
-      root.classList.add("is-searched");
-      await sleep(1500);
-      root.classList.add("is-ranked");
     };
+    const start = () => {
+      current++;
+      if (!document.hidden) loop(current);
+    };
+
     if (reduce) {
       typed.textContent = query;
       root.classList.add("is-searched", "is-ranked");
     } else {
-      run();
-      setInterval(run, 9000);
+      document.addEventListener("visibilitychange", start);
+      start();
     }
   }
 </script>
