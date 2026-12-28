@@ -9,7 +9,6 @@ import Spotlight from "./Spotlight.astro";
 import Search from "./Search.astro";
 import Focus from "./Focus.astro";
 import Marquee from "./Marquee.astro";
-import BookCall from "./BookCall.astro";
 import type { ComingSoonVariant } from "@/config";
 
 interface Props {
@@ -35,7 +34,6 @@ const split = mobile !== variant;
       <Desktop />
     )
   }
-  <BookCall />
 </ComingSoonLayout>
 
 <style is:global>

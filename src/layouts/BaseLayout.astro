@@ -34,6 +34,9 @@ interface Props {
   css?: string[];
   /** Class on <main>, e.g. "page-grid" */
   mainClass?: string;
+  /** Logo-only header and a one-line footer, for pages that go live before
+      the rest of the site (see LAUNCH in src/config.ts) */
+  minimal?: boolean;
 }
 
 const {
@@ -45,6 +48,7 @@ const {
   theme,
   css = [],
   mainClass,
+  minimal = false,
 } = Astro.props;
 
 const pageUrl = new URL(Astro.url.pathname, Astro.site);
@@ -84,11 +88,21 @@ styles.splice(lightIndex, 0, "home-light.css");
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <Header active={active} />
+    <Header active={active} minimal={minimal} />
     <main id="main" class={mainClass}>
       <slot />
     </main>
-    <Footer />
+    {
+      minimal ? (
+        <footer class="mini-footer">
+          <div class="container">
+            © {new Date().getFullYear()} {SITE.name} · <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          </div>
+        </footer>
+      ) : (
+        <Footer />
+      )
+    }
     <slot name="after" />
     <script>
       import "@/scripts/main.js";

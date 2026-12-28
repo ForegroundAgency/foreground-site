@@ -54,9 +54,9 @@ async function handleAudit(request, env, ctx, cors) {
   const email = clean(d.email).toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: "Invalid email" }, 400, cors);
 
-  // Same rule as the site: under $20K a month, or "just exploring", gets the
-  // video audit instead of a call.
-  const route = /under/i.test(d.revenue) || /exploring/i.test(d.timeline) ? "video" : "call";
+  // Same rule as the site: under $20K a month gets the video audit instead
+  // of a call. Revenue is the only rule.
+  const route = /under/i.test(d.revenue) ? "video" : "call";
   const phone = usPhone(d.phone);
   const optIn = d.smsOptIn === true;
 
