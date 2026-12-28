@@ -74,7 +74,9 @@ const AUDIT_ENDPOINT = "https://foreground-api.nauticaharvin17.workers.dev/api/a
               <div class="f"><label for="em">Email</label><input id="em" name="email" type="email" required autocomplete="email" placeholder="jordan@glowlab.com"></div>
               <div class="f"><label for="ph">Phone</label><input id="ph" name="phone" type="tel" required autocomplete="tel" placeholder="(301) 555-0142"></div>
             </div>
-            <label class="check"><input type="checkbox" name="emailOptIn" value="yes"><span>Email me tips and follow-ups about my audit. Unsubscribe anytime.</span></label>
+            <div class="f f--check"><label class="check"><input type="checkbox" name="emailOptIn" value="yes" required><span>Email me about my audit: my results, quick wins, and follow-ups.</span></label></div>
+            <div class="f f--check"><label class="check"><input type="checkbox" name="tipsOptIn" value="yes" required><span>Send me one practical tip a month for growing my practice.</span></label></div>
+            <p class="optin-why">Why we ask: we need your OK before we can email you. We'll only write about your audit and your practice, never share your email, and you can unsubscribe in one click.</p>
             <label class="check"><input type="checkbox" name="smsOptIn" value="yes"><span>Text me about my audit and booking. Msg &amp; data rates may apply. Reply STOP to opt out.</span></label>
           </fieldset>
 

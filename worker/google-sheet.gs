@@ -25,7 +25,8 @@ const COLUMNS = [
   ["Monthly revenue", "revenue"],
   ["Wants to start", "timeline"],
   // New columns go at the end so older rows stay lined up.
-  ["OK to email", "emailOptIn"],
+  ["OK to email (audit)", "emailOptIn"],
+  ["Monthly tips", "tipsOptIn"],
 ];
 
 /** Run this once by hand. It sets up the tab, sends a test email and prints the key. */
