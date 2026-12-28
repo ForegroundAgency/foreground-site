@@ -98,6 +98,7 @@ function initAuditForm() {
 
     const data = Object.fromEntries(new FormData(form));
     data.smsOptIn = data.smsOptIn === "yes";
+    data.emailOptIn = data.emailOptIn === "yes";
     const toVideo = videoPicked();
     data.route = toVideo ? "video" : "call";
     data.page = location.href;

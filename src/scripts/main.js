@@ -249,7 +249,8 @@ function initForms() {
       if (!endpoint) {
         const data = new FormData(form);
         const subject = `Website inquiry from ${data.get("name") || "a visitor"}`;
-        const body = `${data.get("message") || ""}\n\n${data.get("name") || ""}\n${data.get("email") || ""}`;
+        const optIn = data.get("emailOptIn") === "yes" ? "Yes" : "No";
+        const body = `${data.get("message") || ""}\n\n${data.get("name") || ""}\n${data.get("email") || ""}\nOK to email tips: ${optIn}`;
         window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
         setStatus("Opening your email app…", "success");
         return;
