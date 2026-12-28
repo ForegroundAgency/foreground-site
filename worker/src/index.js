@@ -3,20 +3,24 @@
  *
  *   POST /api/audit         The free audit form on /audit/. Adds or updates
  *                           the contact in Brevo and puts them on a list by
- *                           route ("call" or "video").
+ *                           route ("call" or "video"). Also sends the lead to
+ *                           the Google Sheet, which emails hello@ (optional,
+ *                           see google-sheet.gs).
  *   POST /api/cal-webhook   Cal.com booking webhook. Saves the booking time
  *                           and the five booking answers on the same contact.
  *
  * Secrets (Cloudflare > Workers > foreground-api > Settings > Variables):
  *   BREVO_API_KEY       Brevo > SMTP & API > API keys
  *   CAL_WEBHOOK_SECRET  the "Secret" you type when adding the Cal.com webhook
+ *   SHEET_URL           web app URL of the Google Sheet script (optional)
+ *   SHEET_KEY           the key its setup() printed (optional)
  * Plain variables (wrangler.toml [vars]): list IDs and allowed origins.
  */
 
 const BREVO = "https://api.brevo.com/v3";
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const origin = request.headers.get("Origin") || "";
     const allowed = (env.ALLOWED_ORIGINS || "").split(",").map((s) => s.trim()).filter(Boolean);
@@ -30,7 +34,7 @@ export default {
     try {
       if (url.pathname === "/api/audit") {
         if (origin && !allowed.includes(origin)) return json({ error: "Forbidden" }, 403);
-        return await handleAudit(request, env, cors);
+        return await handleAudit(request, env, ctx, cors);
       }
       if (url.pathname === "/api/cal-webhook") return await handleCal(request, env);
     } catch (err) {
@@ -42,7 +46,7 @@ export default {
 };
 
 /* ---------- Audit form ---------- */
-async function handleAudit(request, env, cors) {
+async function handleAudit(request, env, ctx, cors) {
   const d = await request.json().catch(() => null);
   if (!d) return json({ error: "Bad request" }, 400, cors);
   if (d.company_url) return json({ ok: true }, 200, cors); // honeypot: pretend it worked
@@ -79,8 +83,52 @@ async function handleAudit(request, env, cors) {
   const listIds = [env.LIST_ALL, route === "video" ? env.LIST_VIDEO : env.LIST_CALL]
     .map(Number).filter(Boolean);
 
-  await upsertContact(env, email, attributes, listIds);
+  // Brevo and the sheet are saved separately, so one being down doesn't lose the lead.
+  const sheet = sendToSheet(env, {
+    nextStep: route === "video" ? "Send video audit" : "Book a call",
+    firstName: attributes.FIRSTNAME,
+    lastName: attributes.LASTNAME,
+    role: attributes.ROLE,
+    practice: attributes.PRACTICE,
+    website: attributes.WEBSITE,
+    city: attributes.CITY,
+    state: attributes.STATE,
+    email,
+    phone: attributes.PHONE,
+    smsOptIn: attributes.SMS_OPT_IN,
+    revenue: attributes.REVENUE,
+    timeline: attributes.TIMELINE,
+  }).catch((err) => {
+    console.error(err);
+    return false;
+  });
+  ctx.waitUntil(sheet); // let it finish after the visitor has moved on
+
+  try {
+    await upsertContact(env, email, attributes, listIds);
+  } catch (err) {
+    if (!(await sheet)) throw err;
+    console.error(err);
+  }
   return json({ ok: true, route }, 200, cors);
+}
+
+/* ---------- Google Sheet + email alert ---------- */
+/** Resolves true once the row is saved, false if the sheet isn't set up. */
+async function sendToSheet(env, lead) {
+  if (!env.SHEET_URL || !env.SHEET_KEY) return false;
+  const res = await fetch(env.SHEET_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ key: env.SHEET_KEY, lead }),
+  });
+  // Apps Script answers 200 even for errors, so check what it says.
+  const text = await res.text();
+  let out = {};
+  try { out = JSON.parse(text); } catch { /* an HTML error or sign-in page */ }
+  if (!out.ok) throw new Error(`Sheet ${res.status}: ${out.error || text.slice(0, 200)}`);
+  if (!out.emailed) console.error("Sheet row saved, but the email alert failed");
+  return true;
 }
 
 /* ---------- Cal.com webhook ---------- */

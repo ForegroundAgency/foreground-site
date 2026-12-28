@@ -1,6 +1,6 @@
 # Foreground API (Cloudflare Worker)
 
-Saves free-audit requests and Cal.com bookings to Brevo.
+Saves free-audit requests and Cal.com bookings to Brevo. Audit requests also go to a Google Sheet, which emails hello@foregroundagency.com.
 
 | Route | What calls it | What it does |
 |---|---|---|
@@ -49,5 +49,16 @@ No terminal? In the Cloudflare dashboard: **Workers & Pages > Create > Worker**,
 | Which treatment do you want more bookings for? | `treatment` |
 | Years in operation (optional) | `years-open` |
 
-### 4. Test
-Submit the form on `/audit/` once each way (a call route and a video route) and check that both contacts show up in Brevo on the right lists.
+### 4. Spreadsheet and email alerts
+Do this signed in to the Google account that should own the spreadsheet.
+1. Make a new Google Sheet, then open **Extensions > Apps Script**. Replace what's there with everything in `google-sheet.gs` and save.
+2. Pick **setup** in the toolbar and press **Run**. Approve the permissions. A test email goes to hello@foregroundagency.com and the log shows `SHEET_KEY`.
+3. **Deploy > New deployment > Web app**. Execute as: **Me**. Who has access: **Anyone**. Deploy and copy the web app URL (it ends in `/exec`).
+4. In Cloudflare, open **foreground-api > Settings > Variables and Secrets** (not the Build section) and add two secrets: `SHEET_URL` (the web app URL) and `SHEET_KEY`.
+
+"Anyone" is needed so the Worker can reach the script. The script ignores anything sent without the key. After editing the script, use **Deploy > Manage deployments > Edit > New version**, which keeps the same URL.
+
+Until both secrets are set, the Worker skips this step and only saves to Brevo.
+
+### 5. Test
+Submit the form on `/audit/` once each way (a call route and a video route) and check that both contacts show up in Brevo on the right lists, in the spreadsheet, and as emails to hello@foregroundagency.com.
