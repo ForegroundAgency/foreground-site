@@ -11,6 +11,7 @@ const others = ["Lakeview Aesthetics", "Glow Bar Chicago", "River North Skin Stu
 
 <section class="tw:relative tw:grid tw:min-h-dvh tw:place-items-center tw:overflow-hidden tw:px-6 tw:py-20" data-search>
   <div class="tw:absolute tw:inset-0 tw:-z-10" style="background: linear-gradient(180deg, #fbeefb 0%, var(--color-bg) 70%)" aria-hidden="true"></div>
+  <div class="cs-search__grid" aria-hidden="true"></div>
   <div class="tw:grid tw:w-full tw:max-w-[1080px] tw:items-center tw:gap-14 tw:lg:grid-cols-[1fr_minmax(0,480px)]">
     <div class="tw:grid tw:justify-items-start tw:gap-7 tw:max-lg:justify-items-center tw:max-lg:text-center">
       <Logo class="tw:w-[180px]" />
@@ -54,6 +55,19 @@ const others = ["Lakeview Aesthetics", "Glow Bar Chicago", "River North Skin Stu
 </section>
 
 <style>
+  /* Same grid as the rest of the site (.page-grid in components.css):
+     pink dots every other line, faded out at the edges and the bottom. */
+  .cs-search__grid {
+    position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(circle, rgba(var(--color-accent-rgb), .45) 1.4px, transparent 2px) -1px -1px / 96px 96px,
+      linear-gradient(var(--mock-grid, rgba(10, 10, 20, .06)) 1px, transparent 1px) 0 0 / 48px 48px,
+      linear-gradient(90deg, var(--mock-grid, rgba(10, 10, 20, .06)) 1px, transparent 1px) 0 0 / 48px 48px;
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(#000 85%, transparent);
+    mask-composite: intersect;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(#000 85%, transparent);
+    -webkit-mask-composite: source-in;
+  }
   .cs-caret { display: inline-block; width: 1.5px; height: 1.1em; margin-left: 2px; vertical-align: -3px; background: var(--color-text); animation: caret 1s steps(1) infinite; }
   @keyframes caret { 50% { opacity: 0; } }
   .cs-results { position: relative; }

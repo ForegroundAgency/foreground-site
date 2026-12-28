@@ -11,8 +11,11 @@ import { asset, url } from "@/lib/url";
 
 interface Props {
   active?: string;
+  /** Logo only, no nav or menu. Used on pages that are live before launch
+      (the audit flow), where every other page still shows coming soon. */
+  minimal?: boolean;
 }
-const { active = "" } = Astro.props;
+const { active = "", minimal = false } = Astro.props;
 ---
 
 <site-header active={active}>
@@ -23,6 +26,7 @@ const { active = "" } = Astro.props;
           <img class="logo-white" src={asset("assets/img/brand/foreground-wordmark.png")} alt="Foreground" width="640" height="89" />
           <img class="logo-ink" src={asset("assets/img/brand/foreground-wordmark-dark.svg")} alt="Foreground" width="640" height="89" />
         </a>
+        {!minimal && <>
         <nav class="site-nav" aria-label="Main">
           {NAV_LINKS.map((l) => <a href={url(l.href)} aria-current={l.id === active ? "page" : undefined}>{l.label}</a>)}
         </nav>
@@ -36,6 +40,7 @@ const { active = "" } = Astro.props;
           </nav>
           <a class="btn btn--primary btn--block" href={url(HEADER_CTA.href)}>{HEADER_CTA.label}</a>
         </div>
+        </>}
       </div>
     </div>
   </header>

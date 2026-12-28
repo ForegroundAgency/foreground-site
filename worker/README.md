@@ -4,10 +4,10 @@ Saves free-audit requests and Cal.com bookings to Brevo. Audit requests also go 
 
 | Route | What calls it | What it does |
 |---|---|---|
-| `POST /api/audit` | The form on `/audit/` (page not ported to this repo yet) | Adds or updates the contact in Brevo, adds them to "Audit requests (all)" plus "Audit: booked a call" or "Audit: video audit" |
+| `POST /api/audit` | The form on `/audit/` (`src/pages/audit/`) | Adds or updates the contact in Brevo, adds them to "Audit requests (all)" plus "Audit: booked a call" or "Audit: video audit" |
 | `POST /api/cal-webhook` | Cal.com webhook | Saves booking time, status and the 5 booking answers on the same contact |
 
-Routing rule (same on the site and here): monthly revenue "Under $20K" **or** timeline "Just exploring" goes to the video audit. Everyone else books a call.
+Routing rule (same on the site and here): monthly revenue "Under $20K" goes to the video audit. Everyone else books a call.
 
 Texts: Brevo's `SMS` field is only filled for people who tick the opt-in box. `PHONE` always holds the number. Only send texts to contacts with `SMS_OPT_IN = Yes`.
 
