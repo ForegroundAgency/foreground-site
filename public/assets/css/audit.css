@@ -271,3 +271,12 @@ html[data-theme="light"] .f.is-invalid input, html[data-theme="light"] .f.is-inv
 /* One-line footer on pages that are live before launch (BaseLayout minimal) */
 .mini-footer { padding: 32px 0 40px; text-align: center; font-size: 14px; color: var(--color-muted, #a8a8b0); }
 .mini-footer a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Video mockup: both founders' faces, overlapping, bottom right */
+.vid__faces { position: absolute; right: 7%; bottom: 14%; display: flex; }
+.vid__faces .vid__face { position: relative; right: auto; bottom: auto; }
+.vid__faces .vid__face + .vid__face { margin-left: -28px; }
+@media (max-width: 809px) {
+  .vid__faces { right: 5%; bottom: 22%; }
+  .vid__faces .vid__face + .vid__face { margin-left: -14px; }
+}
