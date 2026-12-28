@@ -68,7 +68,7 @@ function initAuditForm() {
         msg = "Please pick one.";
       } else if (el.type === "checkbox") {
         bad = !el.checked;
-        msg = "Please tick this so we can email you.";
+        msg = "Please tick this so we can send your audit.";
       } else if (el.tagName === "SELECT") {
         bad = !el.value;
         msg = "Please pick your state.";
@@ -102,7 +102,6 @@ function initAuditForm() {
     const data = Object.fromEntries(new FormData(form));
     data.smsOptIn = data.smsOptIn === "yes";
     data.emailOptIn = data.emailOptIn === "yes";
-    data.tipsOptIn = data.tipsOptIn === "yes";
     const toVideo = videoPicked();
     data.route = toVideo ? "video" : "call";
     data.page = location.href;

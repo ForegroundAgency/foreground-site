@@ -281,8 +281,7 @@ html[data-theme="light"] .f.is-invalid input, html[data-theme="light"] .f.is-inv
   .vid__faces .vid__face + .vid__face { margin-left: -14px; }
 }
 
-/* Required email opt-ins: error styling and the "why we ask" note */
+/* Required email opt-in: error styling */
 .f--check { gap: 6px; }
 .f.is-invalid .check input { border-color: #ff6b6b; }
 html[data-theme="light"] .f.is-invalid .check input { border-color: #c62828; }
-.optin-why { margin: 0; font-size: 13px; line-height: 1.55; color: var(--color-text-muted); opacity: .85; }
