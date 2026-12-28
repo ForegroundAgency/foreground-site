@@ -33,8 +33,11 @@ function setup() {
   if (!props.getProperty("KEY")) {
     props.setProperty("KEY", (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, ""));
   }
+  // Gmail keeps mail you send to your own alias or group out of your inbox, so
+  // alerts also go to the main address of whoever owns this script.
+  props.setProperty("OWNER", Session.getEffectiveUser().getEmail());
   getTab();
-  MailApp.sendEmail(NOTIFY, "Audit alerts are connected", "This is a test. New audit requests will arrive like this.");
+  MailApp.sendEmail(recipients(), "Audit alerts are connected", "This is a test. New audit requests will arrive like this.");
   console.log("SHEET_KEY: " + props.getProperty("KEY"));
 }
 
@@ -74,12 +77,17 @@ function sendAlert(lead) {
   const lines = COLUMNS.map(([label, field]) => `${label}: ${lead[field] || "-"}`);
   const sheetUrl = spreadsheet().getUrl();
   MailApp.sendEmail({
-    to: NOTIFY,
+    to: recipients(),
     replyTo: lead.email,
     name: "Foreground audit form",
     subject: `New audit request: ${lead.practice || lead.email}`.replace(/\s+/g, " "),
-    body: `${lines.join("\n")}\n\nReply to this email to write to them directly.\nAll leads: ${sheetUrl}`,
+    body: `${lines.join("\n")}\n\nTo write back, click their email address above.\nAll leads: ${sheetUrl}`,
   });
+}
+
+function recipients() {
+  const owner = PropertiesService.getScriptProperties().getProperty("OWNER");
+  return [...new Set([NOTIFY, owner].filter(Boolean))].join(",");
 }
 
 function spreadsheet() {
