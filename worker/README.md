@@ -52,7 +52,7 @@ No terminal? In the Cloudflare dashboard: **Workers & Pages > Create > Worker**,
 ### 4. Spreadsheet and email alerts
 Do this signed in to the Google account that should own the spreadsheet.
 1. Make a new Google Sheet, then open **Extensions > Apps Script**. Replace what's there with everything in `google-sheet.gs` and save.
-2. Pick **setup** in the toolbar and press **Run**. Approve the permissions. A test email goes to hello@foregroundagency.com and the log shows `SHEET_KEY`.
+2. Pick **setup** in the toolbar and press **Run**. Approve the permissions. A test email goes to hello@foregroundagency.com and to your own main address (Gmail hides mail you send to your own alias), and the log shows `SHEET_KEY`.
 3. **Deploy > New deployment > Web app**. Execute as: **Me**. Who has access: **Anyone**. Deploy and copy the web app URL (it ends in `/exec`).
 4. In Cloudflare, open **foreground-api > Settings > Variables and Secrets** (not the Build section) and add two secrets: `SHEET_URL` (the web app URL) and `SHEET_KEY`.
 
