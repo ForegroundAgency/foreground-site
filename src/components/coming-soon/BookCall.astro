@@ -1,0 +1,35 @@
+---
+/**
+ * Booking section under the coming soon designs: the Cal.com calendar
+ * embedded in the page. The "Book a free call" buttons above scroll here
+ * (see src/scripts/booking.js, data-cal-inline).
+ */
+import { SITE } from "@/config";
+---
+
+<section id="book" class="cs-book tw:relative tw:px-6 tw:pt-20 tw:pb-24" data-book-section>
+  <div class="tw:mx-auto tw:grid tw:max-w-[1080px] tw:justify-items-center tw:gap-5 tw:text-center">
+    <span class="badge"><span class="badge__dot"></span>Free 30-minute call</span>
+    <h2 class="tw:text-[clamp(30px,4vw,48px)] tw:leading-[1.1] tw:tracking-[-0.03em]">
+      Pick a time that works for you
+    </h2>
+    <p class="lead tw:max-w-[520px]">
+      We'll walk you through how people find you, compare you and book you, and what to fix first.
+    </p>
+    <div class="cs-book__cal surface tw:mt-6 tw:w-full" data-cal-inline>
+      <noscript>
+        <a class="btn btn--primary" href={SITE.bookingUrl}>Open the booking page</a>
+      </noscript>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cs-book { scroll-margin-top: 24px; }
+  /* Room for the calendar while it loads, so the page doesn't jump. */
+  .cs-book__cal { min-height: 640px; padding: 8px; overflow: auto; text-align: left; }
+  @media (max-width: 809px) {
+    .cs-book { padding-top: 64px; padding-bottom: 72px; }
+    .cs-book__cal { min-height: 720px; padding: 0; }
+  }
+</style>
