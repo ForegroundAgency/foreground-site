@@ -11,7 +11,7 @@
  * The answers ride along in sessionStorage so the next page can greet people
  * by name. Nothing sensitive is kept there, and it clears when the tab closes.
  */
-import { loadCal, NS, CAL_LINK, siteTheme } from "./booking.js";
+import { loadCal, NS, CAL_LINK, siteTheme, followSiteTheme } from "./booking.js";
 
 const KEY = "fg-audit";
 const CONTACT_EMAIL = "hello@foregroundagency.com";
@@ -164,6 +164,7 @@ function initInlineCal() {
   if (!box) return;
   const s = saved();
   loadCal();
+  followSiteTheme();
   const config = { layout: "month_view", theme: siteTheme() };
   if (s.firstName) config.name = `${s.firstName} ${s.lastName || ""}`.trim();
   if (s.email) config.email = s.email;

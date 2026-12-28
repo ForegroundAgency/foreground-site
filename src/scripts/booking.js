@@ -64,6 +64,21 @@ export function loadCal() {
   });
 }
 
+/* Keep the calendar's light/dark in step with the site's theme switch.
+   Cal.com's "ui" call restyles calendars already on the page. */
+let following = false;
+export function followSiteTheme() {
+  if (following || !("MutationObserver" in window)) return;
+  following = true;
+  let current = siteTheme();
+  new MutationObserver(() => {
+    const next = siteTheme();
+    if (next === current || !window.Cal?.ns?.[NS]) return;
+    current = next;
+    window.Cal.ns[NS]("ui", { theme: next });
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+}
+
 export function initBooking() {
   const links = document.querySelectorAll("[data-book]");
   if (!links.length) return;
@@ -72,6 +87,7 @@ export function initBooking() {
   const start = () => {
     if (window.Cal) return;
     loadCal();
+    followSiteTheme();
     const script = document.querySelector(`script[src="${EMBED_SRC}"]`);
     script?.addEventListener("load", () => { ready = true; });
   };
