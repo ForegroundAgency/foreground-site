@@ -68,7 +68,7 @@ function initAuditForm() {
         msg = "Please pick one.";
       } else if (el.type === "checkbox") {
         bad = !el.checked;
-        msg = "Please tick this so we can send your audit.";
+        msg = "Please check this box so we can email you your audit.";
       } else if (el.tagName === "SELECT") {
         bad = !el.value;
         msg = "Please pick your state.";
