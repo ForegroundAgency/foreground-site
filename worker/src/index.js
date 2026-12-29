@@ -7,10 +7,12 @@
  *                           the Google Sheet, which emails hello@ (optional,
  *                           see google-sheet.gs).
  *   POST /api/cal-webhook   Cal.com booking webhook. Saves the booking time
- *                           and the five booking answers on the same contact.
+ *                           and the five booking answers on the same contact,
+ *                           and sends the booking to the Google Sheet, which
+ *                           sends the booking confirmation email.
  *
  * Secrets (Cloudflare > Workers > foreground-api > Settings > Variables):
- *   BREVO_API_KEY       Brevo > SMTP & API > API keys
+ *   BREVO_API_KEY       Brevo > SMTP & API > API keys (optional; Brevo is skipped without it)
  *   CAL_WEBHOOK_SECRET  the "Secret" you type when adding the Cal.com webhook
  *   SHEET_URL           web app URL of the Google Sheet script (optional)
  *   SHEET_KEY           the key its setup() printed (optional)
@@ -109,6 +111,10 @@ async function handleAudit(request, env, ctx, cors) {
   });
   ctx.waitUntil(sheet); // let it finish after the visitor has moved on
 
+  if (!env.BREVO_API_KEY) {
+    if (!(await sheet)) throw new Error("Neither Brevo nor the sheet saved the lead");
+    return json({ ok: true, route }, 200, cors);
+  }
   try {
     await upsertContact(env, email, attributes, listIds);
   } catch (err) {
@@ -121,18 +127,22 @@ async function handleAudit(request, env, ctx, cors) {
 /* ---------- Google Sheet + email alert ---------- */
 /** Resolves true once the row is saved, false if the sheet isn't set up. */
 async function sendToSheet(env, lead) {
+  return postToSheet(env, { lead });
+}
+
+async function postToSheet(env, data) {
   if (!env.SHEET_URL || !env.SHEET_KEY) return false;
   const res = await fetch(env.SHEET_URL, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ key: env.SHEET_KEY, lead }),
+    body: JSON.stringify({ key: env.SHEET_KEY, ...data }),
   });
   // Apps Script answers 200 even for errors, so check what it says.
   const text = await res.text();
   let out = {};
   try { out = JSON.parse(text); } catch { /* an HTML error or sign-in page */ }
   if (!out.ok) throw new Error(`Sheet ${res.status}: ${out.error || text.slice(0, 200)}`);
-  if (!out.emailed) console.error("Sheet row saved, but the email alert failed");
+  if (data.lead && !out.emailed) console.error("Sheet row saved, but the email alert failed");
   return true;
 }
 
@@ -181,9 +191,46 @@ async function handleCal(request, env) {
   attributes.LASTNAME = rest.join(" ") || undefined;
   attributes.LEAD_SOURCE = undefined;
 
-  const listIds = event === "BOOKING_CANCELLED" ? [] : [env.LIST_CALL].map(Number).filter(Boolean);
-  await upsertContact(env, email, attributes, listIds, { keepNames: true });
+  // The sheet sends the booking confirmation email.
+  let savedToSheet = false;
+  try {
+    savedToSheet = await postToSheet(env, {
+      booking: {
+        email,
+        status,
+        callAt: callTime(p.startTime, attendee.timeZone),
+        treatment: attributes.TARGET_TREATMENT,
+        firstName: attributes.FIRSTNAME,
+        lastName: attributes.LASTNAME,
+      },
+    });
+  } catch (err) {
+    console.error(err);
+  }
+
+  if (env.BREVO_API_KEY) {
+    const listIds = event === "BOOKING_CANCELLED" ? [] : [env.LIST_CALL].map(Number).filter(Boolean);
+    try {
+      await upsertContact(env, email, attributes, listIds, { keepNames: true });
+    } catch (err) {
+      if (!savedToSheet) throw err;
+      console.error(err);
+    }
+  } else if (!savedToSheet) {
+    return json({ error: "Booking not saved" }, 500); // Cal.com tries again
+  }
   return json({ ok: true });
+}
+
+/** "Tue, Jan 6, 2:00 PM CST" in the lead's time zone. */
+function callTime(iso, timeZone) {
+  if (!iso) return undefined;
+  const opts = { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" };
+  try {
+    return new Date(iso).toLocaleString("en-US", { ...opts, timeZone: timeZone || "America/Chicago" });
+  } catch {
+    return new Date(iso).toLocaleString("en-US", { ...opts, timeZone: "America/Chicago" });
+  }
 }
 
 /* ---------- Brevo ---------- */
