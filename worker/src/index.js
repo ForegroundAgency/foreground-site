@@ -59,6 +59,10 @@ async function handleAudit(request, env, ctx, cors) {
   const route = /under/i.test(d.revenue) ? "video" : "call";
   const phone = usPhone(d.phone);
   const optIn = d.smsOptIn === true;
+  // Email consent: one required box on the form covers the audit emails,
+  // follow-ups and the monthly tip. Stored in the sheet with the time
+  // received, which is the record of consent.
+  const emailOptIn = d.emailOptIn === true;
 
   const attributes = {
     FIRSTNAME: clean(d.firstName),
@@ -98,6 +102,7 @@ async function handleAudit(request, env, ctx, cors) {
     smsOptIn: attributes.SMS_OPT_IN,
     revenue: attributes.REVENUE,
     timeline: attributes.TIMELINE,
+    emailOptIn: emailOptIn ? "Yes" : "No",
   }).catch((err) => {
     console.error(err);
     return false;

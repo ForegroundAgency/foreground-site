@@ -752,3 +752,10 @@ html[data-theme="light"] .pill-hero { background: linear-gradient(180deg, #fbeef
 .page-grid .pill-hero__grid { display: none; }
 .page-grid .pill-hero, html[data-theme="light"] .page-grid .pill-hero { background: none; }
 html[data-theme="light"] .page-grid { background: linear-gradient(180deg, #fbeefb 0, var(--color-bg) 700px); }
+
+/* ---------- Opt-in checkbox (contact form) ---------- */
+.opt-check { display: grid; grid-template-columns: 22px 1fr; gap: 12px; align-items: start; font-size: 14px; line-height: 1.55; color: var(--color-text-muted); cursor: pointer; text-align: left; }
+.opt-check input { appearance: none; width: 20px; height: 20px; margin: 1px 0 0; border-radius: 6px; border: 1.5px solid #5a5a5a; background: var(--color-surface-2); cursor: pointer; }
+.opt-check input:checked { background: var(--gradient-accent); border-color: transparent; }
+.opt-check input:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+html[data-theme="light"] .opt-check input { background: #fff; border-color: #a0a0aa; }

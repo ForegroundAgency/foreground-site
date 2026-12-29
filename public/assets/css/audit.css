@@ -280,3 +280,8 @@ html[data-theme="light"] .f.is-invalid input, html[data-theme="light"] .f.is-inv
   .vid__faces { right: 5%; bottom: 22%; }
   .vid__faces .vid__face + .vid__face { margin-left: -14px; }
 }
+
+/* Required email opt-in: error styling */
+.f--check { gap: 6px; }
+.f.is-invalid .check input { border-color: #ff6b6b; }
+html[data-theme="light"] .f.is-invalid .check input { border-color: #c62828; }

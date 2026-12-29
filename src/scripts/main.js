@@ -244,12 +244,21 @@ function initForms() {
         status.dataset.state = state;
       };
 
+      // Required opt-in boxes (the form uses novalidate, so check by hand)
+      const unticked = form.querySelector('input[type="checkbox"][required]:not(:checked)');
+      if (unticked) {
+        setStatus("Please tick the box so we can email you back.", "error");
+        unticked.focus();
+        return;
+      }
+
       // No form service connected yet: open the visitor's email app instead,
       // pre-filled with what they typed, addressed to CONTACT_EMAIL.
       if (!endpoint) {
         const data = new FormData(form);
         const subject = `Website inquiry from ${data.get("name") || "a visitor"}`;
-        const body = `${data.get("message") || ""}\n\n${data.get("name") || ""}\n${data.get("email") || ""}`;
+        const optIn = data.get("emailOptIn") === "yes" ? "Yes" : "No";
+        const body = `${data.get("message") || ""}\n\n${data.get("name") || ""}\n${data.get("email") || ""}\nOK to email (reply and tips): ${optIn}`;
         window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
         setStatus("Opening your email app…", "success");
         return;

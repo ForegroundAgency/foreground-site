@@ -74,6 +74,7 @@ const AUDIT_ENDPOINT = "https://foreground-api.nauticaharvin17.workers.dev/api/a
               <div class="f"><label for="em">Email</label><input id="em" name="email" type="email" required autocomplete="email" placeholder="jordan@glowlab.com"></div>
               <div class="f"><label for="ph">Phone</label><input id="ph" name="phone" type="tel" required autocomplete="tel" placeholder="(301) 555-0142"></div>
             </div>
+            <div class="f f--check"><label class="check"><input type="checkbox" name="emailOptIn" value="yes" required><span>Email me my audit, booking details and occasional marketing tips from Foreground. Unsubscribe anytime.</span></label></div>
             <label class="check"><input type="checkbox" name="smsOptIn" value="yes"><span>Text me about my audit and booking. Msg &amp; data rates may apply. Reply STOP to opt out.</span></label>
           </fieldset>
 
@@ -103,7 +104,7 @@ const AUDIT_ENDPOINT = "https://foreground-api.nauticaharvin17.workers.dev/api/a
             <div class="hp" aria-hidden="true"><label>Company URL<input name="company_url" tabindex="-1" autocomplete="off"></label></div>
             <p class="form__status" role="status" aria-live="polite"></p>
             <button class="btn btn--primary btn--block" type="submit" data-submit-label>Continue to pick a time</button>
-            <p class="audit-card__fine">We use this only to prep your audit. No spam, ever. <a href={url("legal/privacy-policy/")}>Privacy policy</a></p>
+            <p class="audit-card__fine">We never share your info. No spam, ever. <a href={url("legal/privacy-policy/")}>Privacy policy</a></p>
           </div>
         </form>
 

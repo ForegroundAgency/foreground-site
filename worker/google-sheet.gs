@@ -24,6 +24,8 @@ const COLUMNS = [
   ["OK to text", "smsOptIn"],
   ["Monthly revenue", "revenue"],
   ["Wants to start", "timeline"],
+  // New columns go at the end so older rows stay lined up.
+  ["OK to email", "emailOptIn"],
 ];
 
 /** Run this once by hand. It sets up the tab, sends a test email and prints the key. */
@@ -102,6 +104,11 @@ function getTab() {
     tab.appendRow(["Received", ...COLUMNS.map(([label]) => label)]);
     tab.getRange(1, 1, 1, COLUMNS.length + 1).setFontWeight("bold");
     tab.setFrozenRows(1);
+  }
+  // A tab made before a column was added gets the new header too.
+  const header = ["Received", ...COLUMNS.map(([label]) => label)];
+  if (tab.getLastColumn() < header.length) {
+    tab.getRange(1, 1, 1, header.length).setValues([header]).setFontWeight("bold");
   }
   return tab;
 }
