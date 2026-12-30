@@ -566,6 +566,10 @@ html[data-theme="dark"] .theme-switch__sun { display: block; }
 .sidebar-link:hover { background: var(--color-surface-2); }
 .prose { display: grid; gap: 50px; max-width: 760px; }
 .prose section { display: grid; gap: 16px; }
+.prose--legal ul { display: grid; gap: 10px; margin: 0; padding-left: 22px; list-style: disc; color: var(--color-text-muted); }
+.prose--legal li::marker { color: var(--color-text-muted); }
+.prose--legal strong { color: var(--color-text); font-weight: 600; }
+.prose--legal a { text-decoration: underline; text-underline-offset: 3px; }
 .sidebar--text { gap: 6px; }
 .sidebar--text h4 { margin-bottom: 14px; }
 .sidebar--text a { color: var(--color-text-muted); }

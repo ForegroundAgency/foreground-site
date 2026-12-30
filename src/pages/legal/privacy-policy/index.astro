@@ -1,25 +1,124 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import { LAUNCH } from "@/config";
 import { url } from "@/lib/url";
+
+// Change this date whenever the policy changes.
+const UPDATED = "December 30, 2026";
+const EMAIL = "hello@foregroundagency.com";
 ---
 
 <BaseLayout
-  title="Privacy Policy — Studio"
-  description="Websites, local search, and social for med spas and independent businesses."
+  title="Privacy Policy | Foreground"
+  description="How Foreground collects, uses and protects your information."
   ogTitle="Privacy Policy | Foreground"
+  minimal={!LAUNCH.live}
 >
     <section class="section" style="padding-top:calc(var(--header-h) + 120px)">
-      <div class="container with-sidebar">
-        <aside class="sidebar sidebar--text" aria-label="Legal pages"><h4>Legal Pages</h4><a href={url("legal/cookie-policy/")}>Cookie Policy</a><a href={url("legal/terms-of-service/")}>Terms of Service</a><a href={url("legal/privacy-policy/")} aria-current="page">Privacy Policy</a></aside>
-        <article class="prose">
+      <div class={LAUNCH.live ? "container with-sidebar" : "container"}>
+        {LAUNCH.live && (
+          <aside class="sidebar sidebar--text" aria-label="Legal pages"><h4>Legal Pages</h4><a href={url("legal/cookie-policy/")}>Cookie Policy</a><a href={url("legal/terms-of-service/")}>Terms of Service</a><a href={url("legal/privacy-policy/")} aria-current="page">Privacy Policy</a></aside>
+        )}
+        <article class="prose prose--legal">
           <header style="display:grid;gap:30px">
             <h1>Privacy Policy</h1>
-            <div class="updated"><h6>Last update</h6><p>April 1, 2025</p></div>
+            <div class="updated"><h6>Last update</h6><p>{UPDATED}</p></div>
           </header>
-          <section><h4>This is a fictional Privacy Policy page</h4><p>At [Your Company Name], we are committed to protecting your privacy. This policy explains how we collect, use, and protect your personal information when you use our website and services.</p></section><section><h4>Information We Collect</h4><p>We collect personal information such as your name, email address, and payment details when you use our services. We also collect information about your usage of our website through cookies.</p></section><section><h4>How We Use Your Information</h4><p>We use your information to provide and improve our services, communicate with you, and process payments. We may also use it to send you marketing materials if you opt-in.</p></section><section><h4>Sharing Your Information</h4><p>We do not sell your personal information. We may share your information with trusted third-party providers who assist us in delivering our services or when required by law.</p></section><section><h4>Data Security</h4><p>We take reasonable measures to protect your personal information, but no method of transmission over the internet is completely secure. We recommend that you take appropriate steps to safeguard your data.</p></section><section><h4>Your Rights</h4><p>You have the right to access, correct, or delete your personal information. You can also opt out of receiving marketing communications at any time.</p></section><section><h4>Cookies</h4><p>We use cookies to enhance your experience on our website. You can manage cookie preferences through your browser settings.</p></section><section><h4>Updates to This Policy</h4><p>We may update this policy from time to time. Any changes will be posted on this page with an updated &quot;Effective Date.&quot;</p></section>
+
+          <section>
+            <p>Foreground is a web and marketing agency for med spas, based in Chicago, Illinois. This policy explains what information we collect through foregroundagency.com, our audit form, our booking calendar and our emails and texts, how we use it, and the choices you have. "We", "us" and "our" mean Foreground.</p>
+            <p>The short version: we collect what you give us so we can run your audit and talk with you. We don't sell your information, and we don't share your phone number with anyone for their marketing.</p>
+          </section>
+
+          <section>
+            <h4>Information we collect</h4>
+            <p><strong>What you give us.</strong></p>
+            <ul>
+              <li><strong>Visibility Audit form:</strong> your name, role, practice name, website or Instagram handle, city and state, email, phone number, approximate monthly revenue, when you'd like to start, and whether you agreed to emails and texts.</li>
+              <li><strong>Booking a call:</strong> through Cal.com, your name, email, the time you pick, and your answers to the booking questions (for example, the treatments you want to grow).</li>
+              <li><strong>Contacting us:</strong> whatever you include when you email us or use our contact form, which opens a message in your own email app.</li>
+              <li><strong>Calls and replies:</strong> notes we take during calls with you and what you write when you reply to our emails or texts.</li>
+            </ul>
+            <p><strong>What we collect automatically.</strong></p>
+            <ul>
+              <li><strong>Basic technical data:</strong> like any website, our hosting provider receives your IP address, browser type and the pages you request, mostly to deliver the site and protect it from abuse.</li>
+              <li><strong>Your theme setting:</strong> if you switch between light and dark mode, your browser remembers that choice. It stays on your device and isn't sent to us.</li>
+              <li><strong>Email activity:</strong> we see whether you reply or unsubscribe. We don't use tracking pixels to see when you open our emails.</li>
+            </ul>
+            <p>We don't use advertising cookies, and we don't currently run analytics or ad tracking on this site.</p>
+          </section>
+
+          <section>
+            <h4>How we use your information</h4>
+            <ul>
+              <li>To prepare your free Visibility Audit and send you the results.</li>
+              <li>To schedule, confirm and hold calls with you.</li>
+              <li>To answer your questions and follow up about your audit.</li>
+              <li>If you agreed, to send occasional marketing tips by email.</li>
+              <li>If you become a client, to deliver our services, send proposals and invoices, and report on results.</li>
+              <li>To keep the site and our forms secure and working, and to meet legal requirements.</li>
+            </ul>
+          </section>
+
+          <section>
+            <h4>Emails</h4>
+            <p>When you request an audit, you agree to get emails about it: your audit, booking details, a few follow-ups, and occasional marketing tips. Every marketing email has an unsubscribe link, or you can reply "stop" at any time. Unsubscribing from marketing doesn't stop emails you need, like a booking confirmation for a call you've scheduled.</p>
+          </section>
+
+          <section>
+            <h4>Text messages</h4>
+            <p>If you check the text box on our form, you agree to receive texts from Foreground about your audit and booking. How often depends on your audit and booking. Message and data rates may apply. Reply STOP to opt out at any time, or HELP for help. Checking the box isn't required to get an audit.</p>
+            <p><strong>We will not share your mobile number or text messaging consent with third parties or affiliates for their marketing or promotional purposes.</strong> We only share it with the service providers that deliver our texts.</p>
+          </section>
+
+          <section>
+            <h4>Who we share it with</h4>
+            <p>We don't sell or rent your personal information. We share it only with the services we use to run Foreground, and only what each one needs:</p>
+            <ul>
+              <li><strong>Cloudflare:</strong> hosts this website and receives form submissions.</li>
+              <li><strong>Google Workspace:</strong> stores audit requests in Google Sheets and sends our email through Gmail.</li>
+              <li><strong>Cal.com:</strong> runs our booking calendar.</li>
+              <li><strong>Google Fonts:</strong> serves the fonts on this site, so Google receives your IP address when pages load.</li>
+              <li><strong>Other tools we use to deliver our work:</strong> for example, a texting provider, video or note-taking tools for audits and calls, and a payment processor if you become a client.</li>
+            </ul>
+            <p>These providers handle your information under their own privacy policies and security commitments. We may also share information if the law requires it, to protect our rights or someone's safety, or as part of a sale or merger of our business.</p>
+          </section>
+
+          <section>
+            <h4>If you become a client</h4>
+            <p>To do the work, you may give us access to accounts like your Google Business Profile, website, analytics or booking software. We use that access only to deliver and report on the services you hired us for, and you can remove our access at any time.</p>
+          </section>
+
+          <section>
+            <h4>How long we keep it</h4>
+            <p>We keep audit requests and related notes for as long as they're useful for working with you, and client records for as long as we need them for the work, taxes and our legal obligations. You can ask us to delete your information at any time (see below).</p>
+          </section>
+
+          <section>
+            <h4>Security</h4>
+            <p>We limit access to the people at Foreground who need it and use reputable providers with strong security. No website or email system is completely secure, though, so we can't guarantee absolute security.</p>
+          </section>
+
+          <section>
+            <h4>Your choices and rights</h4>
+            <p>You can ask us to show you the information we have about you, correct it, or delete it. Email us at <a href={`mailto:${EMAIL}`}>{EMAIL}</a> and we'll respond within 30 days. Depending on where you live, you may have additional rights under your state's privacy laws, and we'll honor them. We won't treat you differently for using any of these rights.</p>
+          </section>
+
+          <section>
+            <h4>Children</h4>
+            <p>Our services are for businesses and aren't directed to children. We don't knowingly collect information from anyone under 16. If you believe a child has sent us information, email us and we'll delete it.</p>
+          </section>
+
+          <section>
+            <h4>Changes to this policy</h4>
+            <p>If we change this policy, we'll post the new version here and update the date at the top. If a change significantly affects how we use information we already have, we'll let you know by email.</p>
+          </section>
+
+          <section>
+            <h4>Contact us</h4>
+            <p>Questions about this policy or your information? Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+          </section>
         </article>
       </div>
     </section>
-
-
 </BaseLayout>
